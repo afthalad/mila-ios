@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>GeneralSans-Regular.ttf</string>
+		<string>GeneralSans-Medium.ttf</string>
+		<string>GeneralSans-Semibold.ttf</string>
+		<string>GeneralSans-Bold.ttf</string>
+		<string>Pacifico-Regular.ttf</string>
+		<string>Kalam-Bold.ttf</string>
+	</array>
+</dict>
+</plist>

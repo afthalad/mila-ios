@@ -1,0 +1,1754 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@, %@%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, %3$@%4$@%5$@"
+          }
+        }
+      }
+    },
+    "%lld of %lld stores checked" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කඩ %2$lld න් %1$lld ක් පරීක්ෂා කළා"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld கடைகளில் %1$lld சரிபார்க்கப்பட்டது"
+          }
+        }
+      }
+    },
+    "%lld results · %lld stores" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ප්‍රතිඵල %lld · කඩ %lld"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld முடிவுகள் · %lld கடைகள்"
+          }
+        }
+      }
+    },
+    "%lld stars" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තරු %lld"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld நட்சத்திரங்கள்"
+          }
+        }
+      }
+    },
+    "%lld stores" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කඩ %lld"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld கடைகள்"
+          }
+        }
+      }
+    },
+    "0" : {
+
+    },
+    "1 store" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කඩ 1"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 கடை"
+          }
+        }
+      }
+    },
+    "A quick rating helps more people in Sri Lanka find the lowest prices." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඉක්මන් ශ්‍රේණිගත කිරීමක් ලංකාවේ තවත් අයට අඩුම මිල සොයා ගැනීමට උදව් වේ."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஒரு விரைவான மதிப்பீடு இலங்கையில் மேலும் பலர் குறைந்த விலையைக் கண்டறிய உதவும்."
+          }
+        }
+      }
+    },
+    "About Mila" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila ගැන"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila பற்றி"
+          }
+        }
+      }
+    },
+    "Add %@ to my savings" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ඉතිරියට එක් කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ஐச் சேமிப்பில் சேர்"
+          }
+        }
+      }
+    },
+    "Afthal" : {
+
+    },
+    "Afthal Ahmadh" : {
+
+    },
+    "All stores" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සියලු කඩ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "எல்லா கடைகள்"
+          }
+        }
+      }
+    },
+    "Almost there. A few stores are slow to answer." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තව ටිකයි. කඩ කිහිපයක් පිළිතුරු දීමට ප්‍රමාදයි."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கிட்டத்தட்ட முடிந்தது. சில கடைகள் பதிலளிக்க தாமதமாகின்றன."
+          }
+        }
+      }
+    },
+    "Appliances" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "උපකරණ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சாதனங்கள்"
+          }
+        }
+      }
+    },
+    "Audio" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ශබ්ද"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஆடியோ"
+          }
+        }
+      }
+    },
+    "Auto" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වාහන"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வாகனம்"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ආපසු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பின்"
+          }
+        }
+      }
+    },
+    "Beauty" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අලංකාර"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அழகு"
+          }
+        }
+      }
+    },
+    "Bicycles" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "බයිසිකල්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சைக்கிள்"
+          }
+        }
+      }
+    },
+    "Books" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පොත්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புத்தகம்"
+          }
+        }
+      }
+    },
+    "Cameras" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කැමරා"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கேமரா"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අවලංගු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ரத்து"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කාණ්ඩ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வகைகள்"
+          }
+        }
+      }
+    },
+    "Change search" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සෙවුම වෙනස් කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தேடலை மாற்று"
+          }
+        }
+      }
+    },
+    "Clear search" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මකන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அழி"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වසන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மூடு"
+          }
+        }
+      }
+    },
+    "Components" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කොටස්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பாகங்கள்"
+          }
+        }
+      }
+    },
+    "Couldn’t open the store page" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කඩේ පිටුව විවෘත නොවීය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கடைப் பக்கம் திறக்கவில்லை"
+          }
+        }
+      }
+    },
+    "Desktops" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඩෙස්ක්ටොප්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "டெஸ்க்டாப்"
+          }
+        }
+      }
+    },
+    "Did you buy it?" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබ මිලදී ගත්තාද?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வாங்கினீர்களா?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "හරි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "முடிந்தது"
+          }
+        }
+      }
+    },
+    "e.g. Samsung Galaxy Z Fold 7" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "උදා: Samsung Galaxy Z Fold 7"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "எ.கா. Samsung Galaxy Z Fold 7"
+          }
+        }
+      }
+    },
+    "Edit search %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ සෙවුම වෙනස් කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ தேடலைத் திருத்து"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඊමේල්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மின்னஞ்சல்"
+          }
+        }
+      }
+    },
+    "Enjoying Mila?" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila ඔබට ප්‍රයෝජනවත්ද?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila உங்களுக்குப் பிடித்திருக்கிறதா?"
+          }
+        }
+      }
+    },
+    "Enter your budget" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අයවැය දාන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பட்ஜெட்டை உள்ளிடுங்கள்"
+          }
+        }
+      }
+    },
+    "Fashion" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඇඳුම්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஆடைகள்"
+          }
+        }
+      }
+    },
+    "Find the lowest price, instantly!" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩුම මිල, ක්ෂණිකව!"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைந்த விலை, உடனே!"
+          }
+        }
+      }
+    },
+    "Finding the lowest prices" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩුම මිල සොයමින්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைந்த விலையைத் தேடுகிறது"
+          }
+        }
+      }
+    },
+    "Furniture" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ලී බඩු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மரச்சாமான்"
+          }
+        }
+      }
+    },
+    "Gaming" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ගේමිං"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கேமிங்"
+          }
+        }
+      }
+    },
+    "Highest" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වැඩිම"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அதிக"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නිවස"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வீடு"
+          }
+        }
+      }
+    },
+    "I didn’t buy it" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ගත්තේ නැහැ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வாங்கவில்லை"
+          }
+        }
+      }
+    },
+    "I'm Afthal, the creator of Mila. I built it so finding the lowest price across Sri Lanka's stores takes seconds, not an afternoon. I'd really love to hear your feedback, or you can just say hello!" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මම අෆ්තාල්, Mila හැදුවේ මමයි. ලංකාවේ කඩවල අඩුම මිල තත්පර කිහිපයකින් හොයාගන්න මම මේක හැදුවා. ඔබේ අදහස් අහන්න මම ගොඩක් කැමතියි, නැත්නම් හෙලෝ කියන්න!"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நான் அஃப்தால், Mila ஐ உருவாக்கியவன். இலங்கைக் கடைகளில் குறைந்த விலையைச் சில நொடிகளில் கண்டுபிடிக்க இதை உருவாக்கினேன். உங்கள் கருத்தைக் கேட்க ஆவலாக இருக்கிறேன், அல்லது ஒரு வணக்கம் சொல்லுங்கள்!"
+          }
+        }
+      }
+    },
+    "in" : {
+
+    },
+    "In stock" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තොග ඇත"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கையிருப்பில்"
+          }
+        }
+      }
+    },
+    "Kitchen" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කුස්සිය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சமையலறை"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "භාෂාව"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மொழி"
+          }
+        }
+      }
+    },
+    "Laptops" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ලැප්ටොප්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "லேப்டாப்"
+          }
+        }
+      }
+    },
+    "Let’s find the lowest prices." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අපි අඩුම මිල හොයමු."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைந்த விலைகளைத் தேடுவோம்."
+          }
+        }
+      }
+    },
+    "LinkedIn" : {
+
+    },
+    "Lowest" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩුම"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைந்த"
+          }
+        }
+      }
+    },
+    "LOWEST" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩුම"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைந்த"
+          }
+        }
+      }
+    },
+    "LOWEST PRICE" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩුම මිල"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைந்த விலை"
+          }
+        }
+      }
+    },
+    "mila · Version %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mila · අනුවාදය %@"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mila · பதிப்பு %@"
+          }
+        }
+      }
+    },
+    "Mila checks live prices across Sri Lanka’s stores, so it needs the internet. Turn on Wi-Fi or mobile data." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila ලංකාවේ කඩවල සජීවී මිල පරීක්ෂා කරන නිසා අන්තර්ජාලය අවශ්‍යයි. Wi-Fi හෝ ජංගම දත්ත සක්‍රිය කරන්න."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila இலங்கைக் கடைகளின் நேரடி விலைகளைச் சரிபார்க்கிறது, அதற்கு இணையம் தேவை. Wi-Fi அல்லது மொபைல் டேட்டாவை இயக்குங்கள்."
+          }
+        }
+      }
+    },
+    "Mila compares %lld Sri Lankan stores for you, free." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila ලංකාවේ කඩ %lld ක් නොමිලේ සසඳයි."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mila இலங்கையின் %lld கடைகளை இலவசமாக ஒப்பிடுகிறது."
+          }
+        }
+      }
+    },
+    "Monitors" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මොනිටර්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மானிட்டர்"
+          }
+        }
+      }
+    },
+    "No deals found" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මිල හමු නොවීය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "விலை கிடைக்கவில்லை"
+          }
+        }
+      }
+    },
+    "No internet" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අන්තර්ජාලය නැත"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இணைய இணைப்பு இல்லை"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "දැන් නොවේ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இப்போது வேண்டாம்"
+          }
+        }
+      }
+    },
+    "Not recommended" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නිර්දේශ නොකරයි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பரிந்துரைக்கப்படவில்லை"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "හරි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சரி"
+          }
+        }
+      }
+    },
+    "On budget" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අයවැයට සමයි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பட்ஜெட்டுக்குள்"
+          }
+        }
+      }
+    },
+    "Open at %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ හි බලන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ இல் திற"
+          }
+        }
+      }
+    },
+    "Out of stock" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තොග නැත"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இருப்பு இல்லை"
+          }
+        }
+      }
+    },
+    "Over budget" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අයවැය ඉක්මවා"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பட்ஜெட்டை மீறியது"
+          }
+        }
+      }
+    },
+    "Phones" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ෆෝන්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "போன்"
+          }
+        }
+      }
+    },
+    "Photo of Afthal Ahmadh" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අෆ්තාල් අහමඩ්ගේ ඡායාරූපය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அஃப்தால் அஹ்மத்தின் புகைப்படம்"
+          }
+        }
+      }
+    },
+    "Prices and stock can change. Check the final price on the store's page." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මිල හා තොග වෙනස් විය හැක. අවසන් මිල කඩේ පිටුවේ බලන්න."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "விலையும் இருப்பும் மாறலாம். இறுதி விலையைக் கடையின் பக்கத்தில் பார்க்கவும்."
+          }
+        }
+      }
+    },
+    "Rate on App Store" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store හි ශ්‍රේණිගත කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store இல் மதிப்பிடுங்கள்"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මෑත"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சமீபம்"
+          }
+        }
+      }
+    },
+    "Recommended" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නිර්දේශිතයි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பரிந்துரைக்கப்படுகிறது"
+          }
+        }
+      }
+    },
+    "Remind me later" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පසුව මතක් කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பின்னர் நினைவூட்டு"
+          }
+        }
+      }
+    },
+    "Rs." : {
+
+    },
+    "Save %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ඉතිරියි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ சேமிப்பு"
+          }
+        }
+      }
+    },
+    "Saved = your budget − the price you paid" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඉතිරිය = අයවැය − ගෙවූ මිල"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேமிப்பு = பட்ஜெட் − செலுத்திய விலை"
+          }
+        }
+      }
+    },
+    "Saved across Sri Lanka" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ලංකාව පුරා ඉතිරිය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இலங்கை முழுவதும் சேமிப்பு"
+          }
+        }
+      }
+    },
+    "Search again" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නැවත සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீண்டும் தேடு"
+          }
+        }
+      }
+    },
+    "Search all stores" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සියලු කඩවල සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "எல்லா கடைகளிலும் தேடுங்கள்"
+          }
+        }
+      }
+    },
+    "Search all stores, or pick a category for “%@”" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” සියලු කඩවල සොයන්න, නැත්නම් කාණ්ඩයක් තෝරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” ஐ எல்லா கடைகளிலும் தேடுங்கள், அல்லது ஒரு வகையைத் தேர்வுசெய்யுங்கள்"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සියල්ල"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அனைத்தும்"
+          }
+        }
+      }
+    },
+    "See price at store" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මිල කඩේ බලන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "விலையைக் கடையில் பார்க்கவும்"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "බෙදාගන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பகிர்"
+          }
+        }
+      }
+    },
+    "Shoes" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සපත්තු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "காலணி"
+          }
+        }
+      }
+    },
+    "Show all categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සියලු ප්‍රවර්ග පෙන්වන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அனைத்து வகைகளையும் காட்டு"
+          }
+        }
+      }
+    },
+    "Show fewer categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩු ප්‍රවර්ග පෙන්වන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைவான வகைகளைக் காட்டு"
+          }
+        }
+      }
+    },
+    "Show less" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අඩුවෙන්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறைவாக"
+          }
+        }
+      }
+    },
+    "Showing saved prices. Live prices couldn’t load." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සුරැකි මිල පෙන්වයි. සජීවී මිල ලැබුණේ නැහැ."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேமித்த விலைகள். நேரடி விலைகள் கிடைக்கவில்லை."
+          }
+        }
+      }
+    },
+    "Smartwatches" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔරලෝසු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கடிகாரம்"
+          }
+        }
+      }
+    },
+    "Sort by price" : {
+
+    },
+    "Sports" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ක්‍රීඩා"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "விளையாட்டு"
+          }
+        }
+      }
+    },
+    "Tablets" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ටැබ්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "டேப்லெட்"
+          }
+        }
+      }
+    },
+    "Thank you so much for getting here!" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මෙතෙක් පැමිණියාට බොහොම ස්තූතියි!"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இதுவரை வந்ததற்கு மிக்க நன்றி!"
+          }
+        }
+      }
+    },
+    "TIP" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඉඟිය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குறிப்பு"
+          }
+        }
+      }
+    },
+    "Toys" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සෙල්ලම් බඩු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பொம்மைகள்"
+          }
+        }
+      }
+    },
+    "Try a more specific name or another category." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නිවැරදි නමක් හෝ වෙනත් කාණ්ඩයක් උත්සාහ කරන්න."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சரியான பெயர் அல்லது வேறு வகையை முயற்சிக்கவும்."
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නැවත උත්සාහ කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீண்டும் முயலவும்"
+          }
+        }
+      }
+    },
+    "TVs" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ටීවී"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "டிவி"
+          }
+        }
+      }
+    },
+    "Type a product, or tap a category to browse" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "භාණ්ඩයක් ලියන්න, නැත්නම් කාණ්ඩයක් තට්ටු කරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பொருளைத் தட்டச்சு செய்யுங்கள், அல்லது ஒரு வகையைத் தட்டுங்கள்"
+          }
+        }
+      }
+    },
+    "Understand" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තේරුණා"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புரிந்தது"
+          }
+        }
+      }
+    },
+    "Updated %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "යාවත්කාලීන %@"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதுப்பிப்பு %@"
+          }
+        }
+      }
+    },
+    "Updated at: %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "යාවත්කාලීන: %@"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதுப்பிப்பு: %@"
+          }
+        }
+      }
+    },
+    "Want the exact product and the real lowest price? We recommend typing its exact name." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "නිවැරදි භාණ්ඩය සහ සැබෑ අඩුම මිල අවශ්‍යද? භාණ්ඩයේ හරියටම නම ලියන්න."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சரியான பொருளும் உண்மையான குறைந்த விலையும் வேண்டுமா? அதன் சரியான பெயரைத் தட்டச்சு செய்யுங்கள்."
+          }
+        }
+      }
+    },
+    "Wearables" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පැළඳුම්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அணிகலன்"
+          }
+        }
+      }
+    },
+    "Who built it?" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "හැදුවේ කවුද?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "யார் உருவாக்கியது?"
+          }
+        }
+      }
+    },
+    "Worth the wait! Mila is checking every store for today’s lowest price." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ටිකක් ඉවසන්න! Mila සියලු කඩවලින් අද දවසේ අඩුම මිල සොයමින් සිටී."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சற்றுப் பொறுங்கள்! Mila எல்லா கடைகளிலும் இன்றைய குறைந்த விலையைத் தேடுகிறது."
+          }
+        }
+      }
+    },
+    "You paid" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ගෙවූ මිල"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செலுத்தியது"
+          }
+        }
+      }
+    },
+    "You saved" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබ ඉතිරි කළා"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் சேமித்தது"
+          }
+        }
+      }
+    },
+    "You’re back online!" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබ නැවත සම්බන්ධයි!"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீண்டும் இணைந்துவிட்டீர்கள்!"
+          }
+        }
+      }
+    },
+    "Your budget" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබේ අයවැය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் பட்ஜெட்"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

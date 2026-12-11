@@ -1,0 +1,39 @@
+name: PricePilot
+options:
+  bundleIdPrefix: lk.pricepilot
+  deploymentTarget:
+    iOS: '17.0'
+settings:
+  SWIFT_VERSION: '5.9'
+  IPHONEOS_DEPLOYMENT_TARGET: '17.0'
+packages:
+  SwiftSoup:
+    url: https://github.com/scinfu/SwiftSoup.git
+    from: 2.7.0
+targets:
+  PricePilot:
+    type: application
+    platform: iOS
+    sources: [PricePilot]
+    dependencies:
+      - package: SwiftSoup
+    info:
+      path: PricePilot/Info.plist
+      properties:
+        UIAppFonts:
+          - GeneralSans-Regular.ttf
+          - GeneralSans-Medium.ttf
+          - GeneralSans-Semibold.ttf
+          - GeneralSans-Bold.ttf
+          - Pacifico-Regular.ttf
+          - Kalam-Bold.ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adacreations.pricepilot
+        DEVELOPMENT_TEAM: CY432ZL893
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Mila
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: '1'
+        SWIFT_EMIT_LOC_STRINGS: YES

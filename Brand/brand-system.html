@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mila — Brand and Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Sinhala:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16181B;
+    --paper: #F6F1E6;
+    --white: #FFFFFF;
+    --stone: #6E6A62;
+    --hairline: #E4DDCF;
+    --tag: #C4411F;
+    --savings: #1A6E43;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter", -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sinhala: "Noto Sans Sinhala", sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .paper { background: var(--paper); }
+  .folio { position: absolute; bottom: 10mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 9px; color: var(--stone); letter-spacing: 0.08em; text-transform: uppercase; }
+  .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); margin-bottom: 10px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1.02; letter-spacing: -0.01em; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.05; margin-bottom: 14px; }
+  h3 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  p { font-size: 12px; line-height: 1.6; color: #3B3A36; }
+  .lede { font-size: 14px; line-height: 1.6; max-width: 135mm; color: #3B3A36; margin-bottom: 22px; }
+  .rule { height: 1px; background: var(--hairline); margin: 18px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; background: var(--white); }
+  .mono { font-family: var(--mono); }
+  .small { font-size: 10.5px; color: var(--stone); line-height: 1.5; }
+  .tagmark { display: inline-block; }
+
+  .cover { justify-content: space-between; }
+  .cover .mark-row { display: flex; align-items: center; gap: 14px; }
+  .cover .word { font-family: var(--serif); font-size: 120px; line-height: 0.9; letter-spacing: -0.02em; }
+  .cover .sinhala { font-family: var(--sinhala); font-weight: 700; font-size: 30px; color: var(--stone); }
+  .cover .tagline { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1.2; max-width: 140mm; }
+  .receipt-edge { height: 10px; background: radial-gradient(circle at 5px 10px, var(--white) 5px, var(--paper) 5.5px); background-size: 10px 10px; background-repeat: repeat-x; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th { text-align: left; font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); padding: 0 8px 8px 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.45; }
+  td .nm { font-family: var(--serif); font-size: 22px; line-height: 1; }
+  td .si { font-family: var(--sinhala); font-size: 13px; color: var(--stone); }
+  .pick { background: var(--paper); }
+  .stamp { display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--tag); border: 1.2px solid var(--tag); border-radius: 4px; padding: 2px 5px; transform: rotate(-4deg); margin-left: 6px; vertical-align: middle; }
+
+  .principle { padding: 14px 0; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: 28mm 1fr; gap: 10px; }
+  .principle .n { font-family: var(--serif); font-size: 30px; line-height: 1; }
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .dodont div { font-size: 11.5px; line-height: 1.5; padding: 10px 12px; border-radius: 10px; }
+  .do { background: var(--paper); }
+  .dont { border: 1px dashed var(--hairline); color: var(--stone); text-decoration: line-through; text-decoration-color: rgba(110,106,98,0.5); }
+
+  .logo-stage { border: 1px solid var(--hairline); border-radius: 14px; height: 70mm; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .logo-stage .word { font-family: var(--serif); font-size: 78px; line-height: 1; letter-spacing: -0.02em; }
+  .logo-small { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .logo-small > div { border-radius: 12px; height: 32mm; display: flex; align-items: center; justify-content: center; }
+  .appicon { width: 64px; height: 64px; border-radius: 15px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .sw { border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+  .sw .chip { height: 26mm; }
+  .sw .meta { padding: 8px 10px; }
+  .sw .meta b { display: block; font-size: 12px; margin-bottom: 2px; }
+  .sw .meta span { font-family: var(--mono); font-size: 10px; color: var(--stone); }
+  .sw .meta em { display: block; font-style: normal; font-size: 10px; color: var(--stone); margin-top: 4px; line-height: 1.35; }
+  .ratio { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 10px 0 6px; }
+
+  .spec { display: grid; grid-template-columns: 30mm 1fr 34mm; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+  .spec .lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); }
+  .spec .val { font-family: var(--mono); font-size: 9.5px; color: var(--stone); text-align: right; }
+  .family { border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; }
+  .family .big { font-size: 40px; line-height: 1; margin: 4px 0 6px; }
+
+  .scale-row { display: flex; align-items: flex-end; gap: 10px; margin: 8px 0 4px; }
+  .scale-row div { background: var(--ink); }
+  .radius-row { display: flex; gap: 12px; margin-top: 8px; }
+  .radius-row div { width: 46px; height: 46px; border: 1.5px solid var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .btn.primary { background: var(--ink); color: var(--white); }
+  .btn.secondary { border: 1.5px solid var(--ink); }
+  .field { height: 48px; border: 1px solid var(--hairline); border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px; color: var(--stone); background: var(--white); }
+  .chip-cat { display: inline-flex; height: 32px; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--hairline); margin: 0 6px 6px 0; }
+  .chip-cat.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .receipt { background: var(--paper); border-radius: 12px 12px 0 0; padding: 14px 16px 12px; position: relative; }
+  .receipt .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .receipt .price { font-family: var(--mono); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; }
+  .offer { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 12px; }
+  .offer .p { font-family: var(--mono); font-weight: 500; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--stone); }
+  .badge i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--hairline); display: inline-block; background: var(--white); }
+
+  .motion-row { display: grid; grid-template-columns: 30mm 26mm 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hairline); font-size: 11.5px; align-items: baseline; }
+  .motion-row b { font-weight: 600; }
+
+  .phones { display: flex; gap: 18px; justify-content: center; margin-top: 6px; }
+  .phone { width: 52mm; height: 108mm; border: 2px solid var(--ink); border-radius: 26px; padding: 18px 12px 12px; position: relative; background: var(--white); overflow: hidden; }
+  .phone::before { content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 46px; height: 12px; background: var(--ink); border-radius: 8px; }
+  .phone .t { font-family: var(--serif); font-size: 22px; line-height: 1.05; margin: 14px 0 10px; }
+  .phone .f { height: 30px; border: 1px solid var(--hairline); border-radius: 9px; font-size: 8.5px; color: var(--stone); display: flex; align-items: center; padding: 0 8px; }
+  .phone .cap { font-size: 7.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); margin: 12px 0 6px; }
+  .phone .chips span { display: inline-block; font-size: 7.5px; padding: 4px 8px; border: 1px solid var(--hairline); border-radius: 99px; margin: 0 3px 4px 0; }
+  .phone .chips span.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .phone .tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+  .phone .tiles div { aspect-ratio: 1; border-radius: 8px; background: var(--paper); }
+  .phone .mini-offer { display: flex; justify-content: space-between; font-size: 8px; padding: 6px 0; border-bottom: 1px solid var(--hairline); }
+  .phone .mini-offer b { font-family: var(--mono); font-weight: 500; }
+  .phone .mini-receipt { background: var(--paper); border-radius: 9px; padding: 9px 10px; margin: 10px 0; }
+  .phone .mini-receipt .pr { font-family: var(--mono); font-weight: 600; font-size: 17px; }
+  .radar { position: relative; width: 140px; height: 140px; margin: 40px auto 18px; }
+  .radar .ring { position: absolute; border: 1px solid var(--hairline); border-radius: 50%; }
+  .radar .sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 75%, rgba(22,24,27,0.10) 100%); }
+  .radar .dot { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 1px solid var(--hairline); }
+  .radar .center { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--white); border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; }
+  .steps li { font-size: 12px; line-height: 1.6; margin: 0 0 10px 18px; color: #3B3A36; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="tag" viewBox="0 0 100 60">
+      <path d="M24 0 H88 a12 12 0 0 1 12 12 V48 a12 12 0 0 1 -12 12 H24 L0 30 Z" fill="currentColor"/>
+      <circle cx="24" cy="30" r="7" fill="var(--hole, #FFFFFF)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="page cover paper">
+  <div>
+    <div class="eyebrow">Brand and design system · Proposal v1 · December 2026</div>
+    <div class="mark-row" style="margin-top: 40mm;">
+      <svg class="tagmark" width="96" height="58" style="color: var(--ink); --hole: var(--paper);"><use href="#tag"/></svg>
+    </div>
+    <div class="word" style="margin-top: 10px;">mila</div>
+    <div class="sinhala" style="margin-top: 8px;">මිල — “price”</div>
+  </div>
+  <div>
+    <div class="tagline">One search. Every store.<br>The real price.</div>
+    <p style="margin-top: 14px; max-width: 120mm;">A proposed new identity for the app currently called PricePilot: a name, a logo, a color palette, type, components and motion rules, ready to build into the iOS app.</p>
+  </div>
+  <div class="folio"><span>Mila brand system</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">01 · Name</div>
+  <h2>Call it Mila.</h2>
+  <p class="lede"><b>Mila (මිල)</b> is the Sinhala word for <i>price</i>. It's four letters, easy to say in Sinhala, Tamil and English, and it's what the app is about. Every Sri Lankan shopper already knows the word, and it reads as a friendly name everywhere else.</p>
+  <table>
+    <tr><th style="width: 34mm;">Name</th><th>What it says</th><th style="width: 52mm;">Trade-offs</th></tr>
+    <tr class="pick">
+      <td><div class="nm">Mila <span class="stamp">PICK</span></div><div class="si">මිල · price</div></td>
+      <td>Names the job directly, in the user's own language. Short enough for an app icon label and a .lk domain.</td>
+      <td>"Mila" is also a common first name, so search results will be crowded outside Sri Lanka.</td>
+    </tr>
+    <tr>
+      <td><div class="nm">Hoyamu</div><div class="si">හොයමු · let's find</div></td>
+      <td>Playful and local, an invitation to search together.</td>
+      <td>Harder to spell for English readers, and it's about searching, not saving.</td>
+    </tr>
+    <tr>
+      <td><div class="nm">Sasanda</div><div class="si">සසඳ · compare</div></td>
+      <td>Describes the comparison exactly and sounds considered.</td>
+      <td>Three syllables, and it's less familiar as an everyday word.</td>
+    </tr>
+    <tr>
+      <td><div class="nm">Kade</div><div class="si">කඩේ · the shop</div></td>
+      <td>Warm, everyday, the corner shop that knows every price.</td>
+      <td>Sounds like a store, not a tool that compares stores.</td>
+    </tr>
+    <tr>
+      <td><div class="nm">PricePilot</div><div class="si">current name</div></td>
+      <td>Clear and descriptive in English.</td>
+      <td>Generic, and other price tools probably use it already. Nothing in it says Sri Lanka.</td>
+    </tr>
+  </table>
+  <p class="small" style="margin-top: 14px;">Before committing, check the App Store, a .lk domain and the Sri Lanka trademark register for the chosen name. This document doesn't verify availability.</p>
+  <div class="folio"><span>Mila brand system</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">02 · Principles and voice</div>
+  <h2>A receipt, not a billboard.</h2>
+  <p class="lede">Shopping apps shout with sale banners, gradients and glow. Mila does the opposite: it looks like a clean printed receipt — ink on paper, numbers you can trust, and one red mark for the lowest price.</p>
+  <div class="principle"><div class="n">1</div><div><h3>Ink on paper</h3><p>White and warm paper surfaces, near-black ink. No gradients, no glows, no drop shadows. Depth comes from hairlines and paper tone, not lighting effects.</p></div></div>
+  <div class="principle"><div class="n">2</div><div><h3>Numbers first</h3><p>Prices are the product. They're set in a monospaced face so digits line up like a till receipt, and they're always the largest thing on a result.</p></div></div>
+  <div class="principle"><div class="n">3</div><div><h3>One accent, used once</h3><p>Tag red appears only on the lowest price and the logo. If everything is highlighted, nothing is.</p></div></div>
+  <div class="principle"><div class="n">4</div><div><h3>Motion that confirms</h3><p>Animation shows what's happening: stores answering, the best price landing. It never decorates, and it switches off with Reduce Motion.</p></div></div>
+  <div class="rule"></div>
+  <h3>Voice — plain, short, local</h3>
+  <div class="dodont">
+    <div class="do">Lowest at Daraz · Rs 189,900</div><div class="dont">Unbelievable deal alert!! Grab it now 🔥</div>
+    <div class="do">No store had this. Try the full model name.</div><div class="dont">Oops! Something went wrong on our end.</div>
+    <div class="do">Searching 12 stores</div><div class="dont">Our AI is hunting the best deals for you…</div>
+  </div>
+  <div class="folio"><span>Mila brand system</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">03 · Logo</div>
+  <h2>The price tag.</h2>
+  <p class="lede">The mark is a plain price tag. It's the one object that means "price" in every shop on the island. The wordmark is set lowercase in Instrument Serif, like a handwritten shelf label.</p>
+  <div class="logo-stage">
+    <svg width="92" height="56" style="color: var(--ink);"><use href="#tag"/></svg>
+    <div class="word">mila</div>
+  </div>
+  <div class="logo-small">
+    <div style="background: var(--paper);"><svg width="72" height="44" style="color: var(--ink); --hole: var(--paper);"><use href="#tag"/></svg></div>
+    <div style="background: var(--ink);"><svg width="72" height="44" style="color: var(--white); --hole: var(--ink);"><use href="#tag"/></svg></div>
+    <div style="border: 1px solid var(--hairline);"><svg width="72" height="44" style="color: var(--tag);"><use href="#tag"/></svg></div>
+    <div style="border: 1px solid var(--hairline);"><div class="appicon"><svg width="40" height="24" style="color: var(--white); --hole: var(--ink);"><use href="#tag"/></svg></div></div>
+  </div>
+  <div class="grid3" style="margin-top: 8px;">
+    <p class="small">On paper</p><p class="small">Reversed on ink</p><p class="small">Tag red, used only on white</p>
+  </div>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div><h3>Clear space and size</h3><p>Leave space equal to the tag's hole diameter on every side. Smallest size: 20 pt wide for the mark, 48 pt for the wordmark.</p></div>
+    <div><h3>Don't</h3><p>Don't add gradients, outlines, shadows or glow. Don't rotate, stretch or recolor the tag outside ink, white and tag red. Don't set the wordmark in any other font.</p></div>
+  </div>
+  <div class="folio"><span>Mila brand system</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">04 · Color</div>
+  <h2>Six colors. Mostly two.</h2>
+  <p class="lede">White and ink do almost all the work. Paper adds warmth to surfaces you read, like letters and receipts. Tag red and savings green carry meaning, so they're used sparingly and never as decoration.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background: var(--ink);"></div><div class="meta"><b>Ink</b><span>#16181B</span><em>Text, icons, primary buttons</em></div></div>
+    <div class="sw"><div class="chip" style="background: var(--white);"></div><div class="meta"><b>White</b><span>#FFFFFF</span><em>Base background</em></div></div>
+    <div class="sw"><div class="chip" style="background: var(--paper);"></div><div class="meta"><b>Paper</b><span>#F6F1E6</span><em>Receipts, letters, tiles</em></div></div>
+    <div class="sw"><div class="chip" style="background: var(--hairline);"></div><div class="meta"><b>Hairline</b><span>#E4DDCF</span><em>Borders and dividers</em></div></div>
+    <div class="sw"><div class="chip" style="background: var(--stone);"></div><div class="meta"><b>Stone</b><span>#6E6A62</span><em>Secondary text · 5.3:1 on white</em></div></div>
+    <div class="sw"><div class="chip" style="background: var(--tag);"></div><div class="meta"><b>Tag red</b><span>#C4411F</span><em>Lowest price, logo · 5.1:1 on white</em></div></div>
+    <div class="sw"><div class="chip" style="background: var(--savings);"></div><div class="meta"><b>Savings</b><span>#1A6E43</span><em>Money saved, in stock · 6.2:1 on white</em></div></div>
+    <div class="sw" style="display:flex; flex-direction: column; justify-content: center; padding: 12px;"><p class="small">Every text color passes WCAG AA (4.5:1) on white and on paper. A dark mode inverts ink and white and keeps paper as a dark warm grey (#24221E).</p></div>
+  </div>
+  <div class="rule"></div>
+  <h3>How much of each, on a typical screen</h3>
+  <div class="ratio">
+    <div style="width: 62%; background: var(--white); border: 1px solid var(--hairline);"></div>
+    <div style="width: 20%; background: var(--paper);"></div>
+    <div style="width: 14%; background: var(--ink);"></div>
+    <div style="width: 2%; background: var(--tag);"></div>
+    <div style="width: 2%; background: var(--savings);"></div>
+  </div>
+  <p class="small">White 62% · Paper 20% · Ink 14% · Tag red 2% · Savings 2%</p>
+  <div class="folio"><span>Mila brand system</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">05 · Typography</div>
+  <h2>Serif to greet, sans to read, mono to price.</h2>
+  <div class="grid3" style="margin: 6px 0 16px;">
+    <div class="family"><div class="small">Display</div><div class="big" style="font-family: var(--serif);">Aa</div><b style="font-size: 12px;">Instrument Serif</b><p class="small">Screen titles, the logo, letters. Open-source (OFL).</p></div>
+    <div class="family"><div class="small">Interface</div><div class="big" style="font-family: var(--sans); font-weight: 600;">Aa</div><b style="font-size: 12px;">Inter</b><p class="small">All UI text, labels, buttons. Open-source (OFL).</p></div>
+    <div class="family"><div class="small">Numbers</div><div class="big" style="font-family: var(--mono); font-weight: 600;">12</div><b style="font-size: 12px;">JetBrains Mono</b><p class="small">Prices and savings only. Open-source (OFL).</p></div>
+  </div>
+  <div class="spec"><span class="lbl">Display</span><span style="font-family: var(--serif); font-size: 40px; line-height: 1;">Find the real price</span><span class="val">Serif 40/44</span></div>
+  <div class="spec"><span class="lbl">Title</span><span style="font-family: var(--serif); font-size: 28px; line-height: 1;">Searching for deals</span><span class="val">Serif 28/32</span></div>
+  <div class="spec"><span class="lbl">Headline</span><span style="font-size: 18px; font-weight: 600;">Samsung Galaxy S25</span><span class="val">Inter 600 18/24</span></div>
+  <div class="spec"><span class="lbl">Body</span><span style="font-size: 16px;">Pick a category to search every store.</span><span class="val">Inter 400 16/24</span></div>
+  <div class="spec"><span class="lbl">Callout</span><span style="font-size: 14px; font-weight: 500;">In stock at Abans</span><span class="val">Inter 500 14/20</span></div>
+  <div class="spec"><span class="lbl">Caption</span><span style="font-size: 12px; font-weight: 500; color: var(--stone);">Updated 4:12 PM</span><span class="val">Inter 500 12/16</span></div>
+  <div class="spec"><span class="lbl">Label</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Lowest price</span><span class="val">Inter 600 11/14 +8%</span></div>
+  <div class="spec"><span class="lbl">Price large</span><span style="font-family: var(--mono); font-size: 34px; font-weight: 600; letter-spacing: -0.02em;">Rs 189,900</span><span class="val">Mono 600 34/40</span></div>
+  <div class="spec"><span class="lbl">Price</span><span style="font-family: var(--mono); font-size: 17px; font-weight: 500;">Rs 204,500</span><span class="val">Mono 500 17/22</span></div>
+  <p class="small" style="margin-top: 12px;">All sizes scale with Dynamic Type. Sinhala and Tamil text falls back to Noto Sans Sinhala and Noto Sans Tamil at the same sizes.</p>
+  <div class="folio"><span>Mila brand system</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">06 · Space, shape and motion</div>
+  <h2>A 4-point grid, hairlines, no shadows.</h2>
+  <div class="grid2" style="margin-top: 6px;">
+    <div>
+      <h3>Spacing</h3>
+      <div class="scale-row">
+        <div style="width: 4px; height: 4px;"></div><div style="width: 8px; height: 8px;"></div><div style="width: 12px; height: 12px;"></div><div style="width: 16px; height: 16px;"></div><div style="width: 24px; height: 24px;"></div><div style="width: 32px; height: 32px;"></div><div style="width: 48px; height: 48px;"></div>
+      </div>
+      <p class="small mono">4 · 8 · 12 · 16 · 24 · 32 · 48</p>
+      <p class="small" style="margin-top: 6px;">Screen edge 20 pt. Tap targets at least 44 pt.</p>
+    </div>
+    <div>
+      <h3>Corner radius</h3>
+      <div class="radius-row"><div style="border-radius: 8px;"></div><div style="border-radius: 12px;"></div><div style="border-radius: 20px;"></div><div style="border-radius: 99px;"></div></div>
+      <p class="small mono" style="margin-top: 6px;">8 small · 12 card · 20 sheet · pill</p>
+      <p class="small" style="margin-top: 6px;">Elevation: none. Separate layers with a 1 pt hairline or a paper tone, never a shadow.</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <h3>Motion</h3>
+  <div class="motion-row"><b>Quick</b><span class="mono small">snappy 0.2 s</span><span>Button press, toggles, chips. Press scale 0.97.</span></div>
+  <div class="motion-row"><b>Standard</b><span class="mono small">smooth 0.35 s</span><span>Screen changes, sheets, content appearing.</span></div>
+  <div class="motion-row"><b>Stagger</b><span class="mono small">+0.05 s each</span><span>Result rows and category tiles, capped at 8 items.</span></div>
+  <div class="motion-row"><b>Radar</b><span class="mono small">linear 2.6 s loop</span><span>Ink sweep at 10% opacity. Store icons light up as it passes and stay lit when a store answers.</span></div>
+  <div class="motion-row"><b>Price land</b><span class="mono small">spring 0.45 s</span><span>The lowest price counts into place, with a success haptic.</span></div>
+  <h3 style="margin-top: 16px;">Haptics</h3>
+  <p>Soft ping each time the radar sweep turns while stores are still searching · firm tap when a store finds a match · light impact when categories nudge · success when results land. Nothing else vibrates.</p>
+  <div class="folio"><span>Mila brand system</span><span>07</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">07 · Components</div>
+  <h2>The parts.</h2>
+  <div class="grid2" style="margin-top: 4px;">
+    <div class="box">
+      <h3>Buttons</h3>
+      <div style="display: flex; gap: 10px; margin-top: 8px;"><span class="btn primary">Search</span><span class="btn secondary">Change search</span></div>
+      <p class="small" style="margin-top: 8px;">Ink pill for the one main action per screen; outline for everything else.</p>
+    </div>
+    <div class="box">
+      <h3>Search field</h3>
+      <div class="field" style="margin-top: 8px;"><span style="font-size: 15px;">⌕</span>e.g. Samsung Galaxy Z Fold 7</div>
+      <p class="small" style="margin-top: 8px;">White, hairline border, ink border at 1.5 pt when focused.</p>
+    </div>
+    <div class="box">
+      <h3>Category chips</h3>
+      <div style="margin-top: 8px;"><span class="chip-cat on">Phones</span><span class="chip-cat">Laptops</span><span class="chip-cat">TVs</span><span class="chip-cat">Audio</span><span class="chip-cat">Kitchen</span></div>
+      <p class="small" style="margin-top: 2px;">Selected chip fills with ink. Chips scroll sideways.</p>
+    </div>
+    <div class="box">
+      <h3>Store badge</h3>
+      <div style="display: flex; gap: 14px; margin-top: 10px;"><span class="badge"><i></i>Daraz</span><span class="badge"><i></i>Abans</span><span class="badge"><i></i>Singer</span></div>
+      <p class="small" style="margin-top: 10px;">The store's own icon on a white tile, name in stone.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top: 14px;">
+    <div>
+      <h3>Best price — the receipt</h3>
+      <div class="receipt" style="margin-top: 8px;">
+        <div class="row"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--stone);">BEST PRICE</span><span class="stamp" style="margin: 0;">LOWEST</span></div>
+        <div class="price" style="margin: 6px 0 4px;">Rs 189,900</div>
+        <div style="font-size: 11px; color: var(--stone);">Galaxy S25 256GB · Daraz</div>
+        <div class="row" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--hairline); font-size: 11px;"><span>You save</span><span class="mono" style="color: var(--savings); font-weight: 600;">Rs 14,600</span></div>
+      </div>
+      <div class="receipt-edge"></div>
+      <p class="small" style="margin-top: 6px;">Paper card with a torn receipt edge. Replaces the dark gradient card.</p>
+    </div>
+    <div>
+      <h3>Offer row</h3>
+      <div style="margin-top: 4px;">
+        <div class="offer"><span class="badge"><i></i>Abans</span><span class="p">Rs 194,000</span></div>
+        <div class="offer"><span class="badge"><i></i>Singer</span><span class="p">Rs 199,990</span></div>
+        <div class="offer"><span class="badge"><i></i>Softlogic</span><span class="p">Rs 204,500</span></div>
+        <div class="offer" style="color: var(--stone);"><span class="badge"><i></i>Kapruka</span><span class="p" style="text-decoration: line-through;">Out of stock</span></div>
+      </div>
+      <p class="small" style="margin-top: 8px;">A list split by hairlines, not separate cards. Prices right-aligned in mono so the digits line up.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Mila brand system</span><span>08</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">08 · Screens</div>
+  <h2>How it comes together.</h2>
+  <p class="lede" style="margin-bottom: 10px;">Home asks one question. Searching is a centred radar. Results open with the receipt, then the list.</p>
+  <div class="phones">
+    <div class="phone">
+      <div style="display: flex; align-items: center; gap: 5px; font-family: var(--serif); font-size: 15px;"><svg width="20" height="12" style="color: var(--ink);"><use href="#tag"/></svg>mila</div>
+      <div class="t">What are you shopping for?</div>
+      <div class="f">⌕&nbsp; Galaxy S25</div>
+      <div class="cap">Now pick a category</div>
+      <div class="chips"><span class="on">Phones</span><span>Laptops</span><span>TVs</span><span>Audio</span><span>Kitchen</span></div>
+      <div class="cap">Recent</div>
+      <div class="tiles"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="phone">
+      <div style="font-size: 9px; font-weight: 600;">Cancel</div>
+      <div class="radar">
+        <div class="ring" style="inset: 0;"></div><div class="ring" style="inset: 23px;"></div><div class="ring" style="inset: 46px;"></div>
+        <div class="sweep"></div>
+        <div class="dot" style="left: 61px; top: -9px;"></div><div class="dot" style="left: 122px; top: 40px;"></div><div class="dot" style="left: 108px; top: 112px;"></div><div class="dot" style="left: 14px; top: 112px;"></div><div class="dot" style="left: 0px; top: 40px;"></div><div class="dot" style="left: 86px; top: 26px; opacity: 0.4;"></div>
+        <div class="center"><svg width="22" height="13" style="color: var(--ink);"><use href="#tag"/></svg></div>
+      </div>
+      <div style="text-align: center; font-family: var(--serif); font-size: 18px;">Searching for deals</div>
+      <div style="text-align: center; font-size: 8px; color: var(--stone); margin-top: 4px;">Galaxy S25 · Phones</div>
+    </div>
+    <div class="phone">
+      <div style="font-size: 9px; font-weight: 600;">‹&nbsp; Galaxy S25 <span style="color: var(--stone); font-weight: 500;">Phones</span></div>
+      <div class="mini-receipt">
+        <div style="font-size: 6.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--stone);">BEST PRICE <span style="color: var(--tag); border: 1px solid var(--tag); border-radius: 3px; padding: 0 3px; margin-left: 4px;">LOWEST</span></div>
+        <div class="pr" style="margin: 4px 0 2px;">Rs 189,900</div>
+        <div style="font-size: 7px; color: var(--stone);">Daraz · in stock</div>
+      </div>
+      <div class="mini-offer"><span>Abans</span><b>Rs 194,000</b></div>
+      <div class="mini-offer"><span>Singer</span><b>Rs 199,990</b></div>
+      <div class="mini-offer"><span>Softlogic</span><b>Rs 204,500</b></div>
+      <div class="mini-offer"><span>Idealz</span><b>Rs 207,000</b></div>
+      <div class="mini-offer" style="color: var(--stone);"><span>Kapruka</span><b style="text-decoration: line-through;">Out of stock</b></div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top: 8px; text-align: center;"><p class="small">Home</p><p class="small">Searching</p><p class="small">Results</p></div>
+  <div class="folio"><span>Mila brand system</span><span>09</span></div>
+</section>
+
+<section class="page paper">
+  <div class="eyebrow">09 · Next steps</div>
+  <h2>From this page to the app.</h2>
+  <ol class="steps" style="margin-top: 10px;">
+    <li><b>Decide the name.</b> Pick Mila or an alternative, then check the App Store, a .lk domain and the trademark register.</li>
+    <li><b>Bundle the fonts.</b> Add Instrument Serif, Inter and JetBrains Mono to the app (all free under the SIL Open Font License) and remove Bricolage Grotesque.</li>
+    <li><b>Swap the tokens.</b> Replace the colors, fonts, spacing and radius values in the app's theme file with the values in this document.</li>
+    <li><b>Restyle components.</b> Make the receipt best-price card, hairline offer list, chip categories and ink-only radar.</li>
+    <li><b>New icon and name.</b> Draw the price-tag app icon, then update the display name and the in-app wordmark.</li>
+  </ol>
+  <div class="rule"></div>
+  <p class="small">Fonts named here are free to use in apps. Instrument Serif, Inter, JetBrains Mono and Noto Sans Sinhala are all published under the SIL Open Font License 1.1.</p>
+  <div class="folio"><span>Mila brand system</span><span>10</span></div>
+</section>
+
+</body>
+</html>
