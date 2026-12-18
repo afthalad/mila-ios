@@ -1,6 +1,70 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Next" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඊළඟ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அடுத்து"
+          }
+        }
+      }
+    },
+    "New categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අලුත් කාණ්ඩ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதிய வகைகள்"
+          }
+        }
+      }
+    },
+    "Now you can also compare prices for Automobile, Pets, Baby and Tools, with new stores for each." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "දැන් ඔබට වාහන, සුරතල් සතුන්, ළදරු සහ උපකරණ සඳහාද මිල සංසන්දනය කළ හැකිය, ඒ සෑම එකකටම අලුත් කඩ සමඟ."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இப்போது வாகனங்கள், செல்லப்பிராணிகள், குழந்தை மற்றும் கருவிகளுக்கும் விலைகளை ஒப்பிடலாம், ஒவ்வொன்றுக்கும் புதிய கடைகளுடன்."
+          }
+        }
+      }
+    },
+    "Hang on! Mila is still checking stores for the lowest price." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පොඩ්ඩක් ඉන්න! Mila තවමත් අඩුම මිල සඳහා කඩ පරීක්ෂා කරමින් සිටී."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சற்றுப் பொறுங்கள்! Mila இன்னும் குறைந்த விலைக்காக கடைகளைச் சரிபார்க்கிறது."
+          }
+        }
+      }
+    },
     "Automobile" : {
       "localizations" : {
         "si" : {

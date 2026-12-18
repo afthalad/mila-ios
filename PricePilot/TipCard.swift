@@ -1,51 +1,119 @@
 import SwiftUI
 
 struct TipCard: View {
-    let onUnderstand: () -> Void
+    let onDone: () -> Void
     let onClose: () -> Void
+    @State private var page = 0
+
+    private let lastPage = 2
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: PilotSpacing.small) {
-                Image(systemName: "lightbulb.fill")
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(PilotColor.ink)
-                    .frame(width: 36, height: 36)
-                    .background(PilotColor.sunny, in: Circle())
-                    .overlay(Circle().strokeBorder(PilotColor.ink, lineWidth: 1.5))
-                Text("TIP")
-                    .font(PilotFont.title).fontWeight(.heavy).tracking(2)
-                    .foregroundStyle(PilotColor.ink)
+            TabView(selection: $page) {
+                categorySearchSlide.tag(0)
+                newCategoriesSlide.tag(1)
+                exactNameSlide.tag(2)
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            Text("Want the exact product and the real lowest price? We recommend typing its exact name.")
-                .font(PilotFont.body).foregroundStyle(PilotColor.muted)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, PilotSpacing.small)
-            TipPaper(text: "smartphone", recommended: false, tilt: -2)
-                .padding(.top, PilotSpacing.extraLarge)
-                .appearAnimation(index: 0)
-            SketchArrow()
-                .frame(width: 90, height: 68)
-                .appearAnimation(index: 1)
-            TipPaper(text: "Samsung A30 smartphone", recommended: true, tilt: 1.5)
-                .appearAnimation(index: 2)
-            Button("Understand", action: onUnderstand)
-                .buttonStyle(PrimaryButtonStyle())
-                .padding(.top, PilotSpacing.extraLarge)
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .frame(height: 400)
+            HStack(spacing: PilotSpacing.small) {
+                ForEach(0...lastPage, id: \.self) { index in
+                    Capsule()
+                        .fill(index == page ? PilotColor.ink : PilotColor.ink.opacity(0.18))
+                        .frame(width: index == page ? 22 : 8, height: 8)
+                }
+            }
+            .smoothAnimation(PilotMotion.quick, value: page)
+            .accessibilityHidden(true)
+            Button(page == lastPage ? LocalizedStringKey("Got it") : LocalizedStringKey("Next")) {
+                if page == lastPage { onDone() } else { page += 1 }
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .padding(.top, PilotSpacing.extraLarge)
             Button("Close", action: onClose)
                 .font(PilotFont.callout).foregroundStyle(PilotColor.muted)
                 .frame(minHeight: PilotSize.control)
                 .padding(.top, PilotSpacing.extraSmall)
         }
+        .smoothAnimation(value: page)
         .padding(.horizontal, PilotSpacing.extraLarge)
         .padding(.top, PilotSpacing.extraLarge)
         .padding(.bottom, PilotSpacing.small)
         .frame(maxWidth: 420)
         .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .shadow(color: .black.opacity(0.18), radius: 24, y: 10)
+    }
+
+    private var categorySearchSlide: some View {
+        slide(symbol: "sparkles", color: PilotColor.lime, badge: "NEW",
+              title: "Faster category search",
+              text: "Tap a category to see popular products. Mila searches only the stores that sell them, so you get results faster.") {
+            covers([.phones, .laptops, .televisions])
+        }
+    }
+
+    private var newCategoriesSlide: some View {
+        slide(symbol: "sparkles", color: PilotColor.lime, badge: "NEW",
+              title: "New categories",
+              text: "Now you can also compare prices for Automobile, Pets, Baby and Tools, with new stores for each.") {
+            covers([.automobile, .pets, .baby, .tools])
+        }
+    }
+
+    private var exactNameSlide: some View {
+        slide(symbol: "lightbulb.fill", color: PilotColor.sunny, badge: "TIP",
+              title: nil,
+              text: "Want the exact product and the real lowest price? We recommend typing its exact name.") {
+            VStack(spacing: 0) {
+                TipPaper(text: "smartphone", recommended: false, tilt: -2)
+                SketchArrow().frame(width: 70, height: 44)
+                TipPaper(text: "Samsung A30 smartphone", recommended: true, tilt: 1.5)
+            }
+            .padding(.horizontal, PilotSpacing.medium)
+            .padding(.bottom, PilotSpacing.medium)
+        }
+    }
+
+    private func covers(_ items: [ProductCategory]) -> some View {
+        HStack(spacing: items.count > 3 ? PilotSpacing.small : PilotSpacing.medium) {
+            ForEach(items, id: \.self) { item in
+                CategoryCover(category: item)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func slide<Picture: View>(symbol: String, color: Color, badge: LocalizedStringKey, title: LocalizedStringKey?,
+                                      text: LocalizedStringKey, @ViewBuilder picture: () -> Picture) -> some View {
+        VStack(spacing: 0) {
+            HStack(spacing: PilotSpacing.small) {
+                Image(systemName: symbol)
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(PilotColor.ink)
+                    .frame(width: 36, height: 36)
+                    .background(color, in: Circle())
+                    .overlay(Circle().strokeBorder(PilotColor.ink, lineWidth: 1.5))
+                Text(badge)
+                    .font(PilotFont.title).fontWeight(.heavy).tracking(2)
+                    .foregroundStyle(PilotColor.ink)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            if let title {
+                Text(title)
+                    .font(PilotFont.headline).foregroundStyle(PilotColor.ink)
+                    .padding(.top, PilotSpacing.medium)
+            }
+            Text(text)
+                .font(PilotFont.body).foregroundStyle(PilotColor.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, PilotSpacing.small)
+            Spacer(minLength: PilotSpacing.large)
+            picture()
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 2)
     }
 }
 

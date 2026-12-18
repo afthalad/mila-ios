@@ -25,7 +25,6 @@ struct SearchView: View {
     @State private var selectedOffer: LaptopOffer?
     @State private var showingReview = false
     @State private var showingTip = false
-    @State private var showingCategoryTip = false
     @State private var wait = SearchWait.short
     @State private var reviewRated = false
     @GestureState private var sheetDrag: CGFloat = 0
@@ -76,36 +75,20 @@ struct SearchView: View {
                     Color.black.opacity(0.45).ignoresSafeArea()
                         .onTapGesture { showingTip = false }
                     TipCard(
-                        onUnderstand: {
+                        onDone: {
                             TipPrompt.markSeen()
-                            closeTip()
+                            showingTip = false
                         },
-                        onClose: closeTip
+                        onClose: { showingTip = false }
                     )
                     .padding(PilotSpacing.screen)
                     .transition(.scale(scale: 0.92).combined(with: .opacity))
                 }
                 .transition(.opacity)
-            } else if showingCategoryTip {
-                ZStack {
-                    Color.black.opacity(0.45).ignoresSafeArea()
-                        .onTapGesture(perform: closeCategoryTip)
-                    CategoryTipCard(onDone: closeCategoryTip)
-                        .padding(PilotSpacing.screen)
-                        .transition(.scale(scale: 0.92).combined(with: .opacity))
-                }
-                .transition(.opacity)
             }
         }
         .smoothAnimation(value: showingTip)
-        .smoothAnimation(value: showingCategoryTip)
-        .onAppear {
-            if !TipPrompt.seen() {
-                showingTip = true
-            } else if !TipPrompt.categoriesSeen() {
-                showingCategoryTip = true
-            }
-        }
+        .onAppear { if !TipPrompt.seen() { showingTip = true } }
         .environmentObject(savings)
         .sheet(item: $savings.prompt) { visit in
             SavingsSheet(visit: visit, ledger: savings)
@@ -332,20 +315,6 @@ struct SearchView: View {
         startSearch()
     }
 
-    private func closeTip() {
-        showingTip = false
-        guard !TipPrompt.categoriesSeen() else { return }
-        Task {
-            try? await Task.sleep(for: .milliseconds(400))
-            showingCategoryTip = true
-        }
-    }
-
-    private func closeCategoryTip() {
-        TipPrompt.markCategoriesSeen()
-        showingCategoryTip = false
-    }
-
     private func searchNow() {
         searchFocused = false
         startSearch()
@@ -448,20 +417,21 @@ struct SearchView: View {
     }
 
     private var waitCard: some View {
-        VStack(spacing: PilotSpacing.extraSmall) {
-            Label {
-                Text(wait == .long
-                     ? LocalizedStringKey("Worth the wait! Mila is checking every store for today’s lowest price.")
-                     : LocalizedStringKey("Almost there. A few stores are slow to answer."))
-            } icon: {
-                Image(systemName: "hourglass").foregroundStyle(PilotColor.skyDeep)
-            }
-            .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
+        VStack(spacing: PilotSpacing.small) {
+            Image(systemName: "hourglass")
+                .font(PilotFont.headline).foregroundStyle(PilotColor.skyDeep)
+                .accessibilityHidden(true)
+            Text(wait == .long
+                 ? LocalizedStringKey("Hang on! Mila is still checking stores for the lowest price.")
+                 : LocalizedStringKey("Almost there. A few stores are slow to answer."))
+                .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
+                .fixedSize(horizontal: false, vertical: true)
             Text("\(state.completed) of \(stores.count) stores checked")
                 .font(PilotFont.caption).foregroundStyle(PilotColor.muted)
                 .contentTransition(.numericText())
         }
         .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, PilotSpacing.large)
         .padding(.vertical, PilotSpacing.medium)
         .frame(maxWidth: 360)
@@ -598,7 +568,7 @@ struct SearchView: View {
         guard ReviewPrompt.shouldAsk() else { return }
         Task {
             try? await Task.sleep(for: .milliseconds(400))
-            guard screen == .home, savings.prompt == nil, selectedOffer == nil, !showingAbout, !showingCategoryTip else { return }
+            guard screen == .home, savings.prompt == nil, selectedOffer == nil, !showingAbout else { return }
             showingReview = true
         }
     }
