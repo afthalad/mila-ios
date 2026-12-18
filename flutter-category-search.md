@@ -254,7 +254,15 @@ On iOS the same two values come from the `PostHogApiKey` and `PostHogHost` keys 
 
 **Feedback**
 
-PostHog surveys can ask for feedback in-app without a form or a backend — target them at people who have fired `search` more than a few times. A public board with voting is not part of PostHog; use Featurebase or Canny if you want users to upvote each other's requests.
+Surveys are turned on in the SDK config, so feedback needs no form and no backend. The about sheet has a **Feedback** button next to LinkedIn and Email: it closes the sheet and captures `feedback_requested`. In PostHog, build a survey with that event as its trigger and it appears over the home screen.
+
+| Event | Fired when |
+|---|---|
+| `feedback_requested` | the Feedback button in the about sheet is tapped |
+
+The same button belongs in the Flutter app, with `surveys` enabled in its config.
+
+A public board with voting is not part of PostHog; use Featurebase or Canny if you want users to upvote each other's requests.
 
 Declare analytics in the App Store privacy answers either way.
 

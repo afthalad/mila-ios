@@ -11,6 +11,7 @@ enum Analytics {
         let configuration = PostHogConfig(apiKey: key, host: setting(hostName) ?? defaultHost)
         configuration.captureScreenViews = false
         configuration.personProfiles = .never
+        configuration.surveys = true
         PostHogSDK.shared.setup(configuration)
     }
 
