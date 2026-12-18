@@ -373,6 +373,8 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				POSTHOG_API_KEY = phc_pFYbkpfrCryGZbeSUQ6ucCS2j6yaSLA2tgoPC83BGHjf;
+				POSTHOG_HOST = "https://eu.i.posthog.com";
 				PRODUCT_BUNDLE_IDENTIFIER = com.adacreations.milaapp;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -458,6 +460,8 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				POSTHOG_API_KEY = phc_pFYbkpfrCryGZbeSUQ6ucCS2j6yaSLA2tgoPC83BGHjf;
+				POSTHOG_HOST = "https://eu.i.posthog.com";
 				PRODUCT_BUNDLE_IDENTIFIER = com.adacreations.milaapp;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
