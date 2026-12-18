@@ -40,6 +40,37 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
         return list.filter { seen.insert($0).inserted }
     }
 
+    // Popular products shown when a category is selected. Tapping one searches it.
+    var popularProducts: [String] {
+        switch self {
+        case .laptops: ["macbook air m4", "macbook air m3", "macbook pro m4", "hp victus 15", "asus vivobook 15", "lenovo ideapad slim 3", "dell inspiron 15", "asus tuf gaming a15", "lenovo loq", "acer aspire 7"]
+        case .phones: ["iphone 17", "iphone 16", "iphone 15", "samsung galaxy s25 ultra", "samsung galaxy s25", "samsung galaxy a56", "samsung galaxy a36", "samsung galaxy a16", "redmi note 14", "google pixel 9"]
+        case .tablets: ["ipad air m3", "ipad 11th generation", "ipad mini", "samsung galaxy tab s10", "samsung galaxy tab a9", "redmi pad pro", "xiaomi pad 7", "lenovo tab m11"]
+        case .monitors: ["samsung odyssey g5", "lg ultragear", "dell s2421h", "aoc 24g2", "asus tuf vg249q", "msi g2412", "xiaomi a27i"]
+        case .desktops: ["mac mini m4", "imac m4", "mac studio", "hp all in one", "dell optiplex", "lenovo ideacentre"]
+        case .components: ["rtx 4060", "rtx 5060", "rtx 4070 super", "ryzen 5 7600", "ryzen 7 7800x3d", "intel core i5 14400f", "samsung 990 pro", "kingston fury ddr5", "corsair vengeance ddr4", "wd blue sn580"]
+        case .gaming: ["ps5 slim", "ps5 pro", "dualsense controller", "nintendo switch 2", "nintendo switch oled", "xbox series x", "xbox series s", "meta quest 3"]
+        case .cameras: ["canon eos r50", "sony zv-e10", "sony a6400", "nikon z50", "fujifilm x-s20", "gopro hero 13", "dji osmo pocket 3", "insta360 x4"]
+        case .audio: ["airpods pro 2", "airpods 4", "sony wh-1000xm5", "jbl flip 6", "jbl charge 5", "samsung galaxy buds 3", "soundcore life q30", "jbl tune 520bt", "marshall emberton"]
+        case .televisions: ["samsung 55 crystal uhd", "lg 55 uhd", "sony bravia 65", "tcl 43 smart tv", "hisense 50 uhd", "samsung 43 smart tv"]
+        case .smartwatches: ["apple watch series 10", "apple watch se", "samsung galaxy watch 7", "samsung galaxy watch ultra", "amazfit gtr 4", "huawei watch gt 5", "redmi watch 5", "garmin forerunner 265"]
+        case .wearables: ["xiaomi smart band 9", "mi band 8", "fitbit charge 6", "huawei band 9", "samsung galaxy fit 3", "amazfit band 7"]
+        case .appliances: ["lg inverter refrigerator", "samsung front load washing machine", "singer washing machine", "hitachi refrigerator", "panasonic inverter ac", "lg dual inverter ac", "dyson vacuum cleaner"]
+        case .kitchen: ["philips air fryer", "ninja air fryer", "nutribullet blender", "philips blender", "kenwood stand mixer", "panasonic rice cooker", "prestige pressure cooker", "nescafe dolce gusto"]
+        case .home: ["kdk ceiling fan", "singer table fan", "philips steam iron", "philips led bulb", "xiaomi robot vacuum", "xiaomi air purifier", "panasonic iron"]
+        case .furniture: ["office chair", "gaming chair", "study table", "computer desk", "bookshelf", "sofa bed", "wardrobe"]
+        case .beauty: ["dior sauvage", "lattafa asad", "armaf club de nuit", "versace eros", "chanel coco mademoiselle", "cerave moisturizing cream", "the ordinary niacinamide", "nivea soft"]
+        case .fashion: ["oversized t shirt", "linen shirt", "denim jeans", "hoodie", "cargo pants", "maxi dress", "polo t shirt"]
+        case .shoes: ["nike air force 1", "adidas samba", "nike air max 90", "skechers go walk", "adidas ultraboost", "puma suede", "crocs classic clog", "new balance 550"]
+        case .sports: ["kookaburra cricket bat", "yonex badminton racket", "adidas football", "nivia football", "dumbbell set", "yoga mat", "spalding basketball", "skipping rope"]
+        case .bicycles: ["mountain bike", "kids bicycle", "road bike", "bmx bicycle", "folding bicycle", "electric bicycle"]
+        case .auto: ["70mai dash cam", "tyre inflator", "car vacuum cleaner", "motorbike helmet", "car phone holder", "jump starter"]
+        case .books: ["harry potter", "atomic habits", "rich dad poor dad", "the alchemist", "ikigai", "psychology of money", "sapiens"]
+        case .toys: ["lego classic", "lego technic", "hot wheels", "barbie doll", "rubiks cube", "rc car", "uno cards", "monopoly"]
+        case .all: []
+        }
+    }
+
     // The retailer sites are general catalogs. These hints prevent a broad search
     // from comparing a monitor with a computer, or an accessory with a phone.
     var titleHints: [String] {

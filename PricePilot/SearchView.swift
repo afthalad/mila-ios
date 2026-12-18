@@ -341,6 +341,11 @@ struct SearchView: View {
                     .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
                     .contentTransition(.opacity)
             }
+            if category != .all {
+                popularProducts
+                    .id(category)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
                     Button { select(item) } label: {
@@ -354,6 +359,28 @@ struct SearchView: View {
         .smoothAnimation(value: term.isEmpty)
         .smoothAnimation(PilotMotion.quick, value: category)
         .sensoryFeedback(.selection, trigger: category)
+    }
+
+    private var popularProducts: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: PilotSpacing.small) {
+                ForEach(category.popularProducts, id: \.self) { product in
+                    Button {
+                        query = product
+                        searchNow()
+                    } label: {
+                        Text(verbatim: product)
+                            .font(PilotFont.callout).foregroundStyle(PilotColor.ink).lineLimit(1)
+                            .padding(.horizontal, PilotSpacing.medium)
+                            .frame(height: 38)
+                            .bubble(Capsule())
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .accessibilityHint("Search this product")
+                }
+            }
+        }
+        .scrollClipDisabled()
     }
 
     private var savingsFooter: some View {
