@@ -89,6 +89,8 @@ enum PriceOrder: String, CaseIterable {
 
     static func sorted(_ offers: [LaptopOffer], order: PriceOrder = .lowToHigh) -> [LaptopOffer] {
         offers.sorted {
+            let firstOut = $0.stock == .outOfStock, secondOut = $1.stock == .outOfStock
+            if firstOut != secondOut { return secondOut }
             switch ($0.displayPrice, $1.displayPrice) {
             case let (a?, b?) where a != b: return order == .lowToHigh ? a < b : a > b
             case (.some, .none): return true
