@@ -16,6 +16,7 @@ struct SearchView: View {
     @Query(sort: \SearchRecord.date, order: .reverse) private var history: [SearchRecord]
     @State private var query = ""
     @State private var category: ProductCategory = .all
+    @State private var openedCategory: ProductCategory?
     @State private var screen: SearchScreen = .home
     @State private var priceOrder: PriceOrder = .lowToHigh
     @State private var searchTask: Task<Void, Never>?
@@ -64,6 +65,9 @@ struct SearchView: View {
                 wasSearching && !isSearching && !state.offers.isEmpty ? .success : nil
             }
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $openedCategory) { item in
+                CategoryView(category: item) { product in search(product, in: item) }
+            }
         }
         .overlay {
             if showingTip {
@@ -104,6 +108,7 @@ struct SearchView: View {
         }
         .onChange(of: screen) { previous, next in
             if previous == .results && next == .home { askForReview() }
+            if next == .home { category = .all }
         }
         .sheet(item: $selectedOffer) { offer in
             OfferSheet(offer: offer, suggestion: offer.id == lowestOffer?.id ? potentialSaving : nil)
@@ -269,7 +274,7 @@ struct SearchView: View {
                         .background(PilotColor.sky, in: Circle())
                 }
                 .buttonStyle(PressableButtonStyle())
-                .accessibilityLabel(category == .all ? Text("Search all stores") : Text("Search selected stores"))
+                .accessibilityLabel("Search all stores")
                 .transition(.scale.combined(with: .opacity))
             }
         }
@@ -303,9 +308,11 @@ struct SearchView: View {
         }
     }
 
-    // Tapping the selected category again clears it, so the search goes back to all stores.
-    private func select(_ item: ProductCategory) {
-        category = category == item ? .all : item
+    private func search(_ product: String, in item: ProductCategory) {
+        category = item
+        query = product
+        openedCategory = nil
+        startSearch()
     }
 
     private func searchNow() {
@@ -313,16 +320,8 @@ struct SearchView: View {
         startSearch()
     }
 
-    // When the list is short, the selected category is still shown so the user can see it.
     private var visibleCategories: [ProductCategory] {
-        if expanded { return ProductCategory.browsable }
-        let first = Array(ProductCategory.browsable.prefix(6))
-        if category == .all || first.contains(category) { return first }
-        return Array(first.prefix(5)) + [category]
-    }
-
-    private var categoriesHint: LocalizedStringKey {
-        category == .all ? "For faster search, select a category" : "Searching only \(stores.count) \(Text(category.name)) stores"
+        expanded ? ProductCategory.browsable : Array(ProductCategory.browsable.prefix(6))
     }
 
     private var categories: some View {
@@ -330,57 +329,26 @@ struct SearchView: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     sectionTitle("Categories")
-                    Text(categoriesHint)
+                    Text("For faster search, select a category")
                         .font(PilotFont.caption)
-                        .foregroundStyle(category == .all ? PilotColor.muted : PilotColor.savings)
+                        .foregroundStyle(PilotColor.muted)
                         .lineLimit(1)
-                        .contentTransition(.opacity)
                 }
                 Spacer()
                 Button(expanded ? LocalizedStringKey("Show less") : LocalizedStringKey("See all")) { expanded.toggle() }
                     .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
                     .contentTransition(.opacity)
             }
-            if category != .all {
-                popularProducts
-                    .id(category)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
-            }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
-                    Button { select(item) } label: {
-                        CategoryCover(category: item, isSelected: item == category)
+                    Button { openedCategory = item } label: {
+                        CategoryCover(category: item)
                     }
                     .buttonStyle(PressableButtonStyle())
                     .appearAnimation(index: index % 6)
                 }
             }
         }
-        .smoothAnimation(value: term.isEmpty)
-        .smoothAnimation(PilotMotion.quick, value: category)
-        .sensoryFeedback(.selection, trigger: category)
-    }
-
-    private var popularProducts: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: PilotSpacing.small) {
-                ForEach(category.popularProducts, id: \.self) { product in
-                    Button {
-                        query = product
-                        searchNow()
-                    } label: {
-                        Text(verbatim: product)
-                            .font(PilotFont.callout).foregroundStyle(PilotColor.ink).lineLimit(1)
-                            .padding(.horizontal, PilotSpacing.medium)
-                            .frame(height: 38)
-                            .bubble(Capsule())
-                    }
-                    .buttonStyle(PressableButtonStyle())
-                    .accessibilityHint("Search this product")
-                }
-            }
-        }
-        .scrollClipDisabled()
     }
 
     private var savingsFooter: some View {
@@ -616,6 +584,10 @@ struct SearchView: View {
 
     private func cancelSearch() {
         searchTask?.cancel()
+        if category != .all {
+            openedCategory = category
+            query = ""
+        }
         screen = .home
     }
 

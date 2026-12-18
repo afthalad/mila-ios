@@ -1,6 +1,102 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Search in %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ තුළ සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ இல் தேடுங்கள்"
+          }
+        }
+      }
+    },
+    "Popular" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ජනප්‍රිය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பிரபலமானவை"
+          }
+        }
+      }
+    },
+    "For faster search, select a category" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඉක්මනින් සෙවීමට, කාණ්ඩයක් තෝරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வேகமாகத் தேட, ஒரு வகையைத் தேர்ந்தெடுங்கள்"
+          }
+        }
+      }
+    },
+    "Searching only %lld %@ stores" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ කඩ %1$lld ක පමණක් සොයමින්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ கடைகள் %1$lld இல் மட்டும் தேடுகிறது"
+          }
+        }
+      }
+    },
+    "Search this product" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මෙම භාණ්ඩය සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்தப் பொருளைத் தேடுங்கள்"
+          }
+        }
+      }
+    },
+    "Search selected stores" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තෝරාගත් කඩවල සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தேர்ந்தெடுத்த கடைகளில் தேடுங்கள்"
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "en" : {
