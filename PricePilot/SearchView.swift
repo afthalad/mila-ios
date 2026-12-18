@@ -16,7 +16,6 @@ struct SearchView: View {
     @Query(sort: \SearchRecord.date, order: .reverse) private var history: [SearchRecord]
     @State private var query = ""
     @State private var category: ProductCategory = .all
-    @State private var turnedOffStores: Set<Retailer> = []
     @State private var screen: SearchScreen = .home
     @State private var priceOrder: PriceOrder = .lowToHigh
     @State private var searchTask: Task<Void, Never>?
@@ -32,7 +31,7 @@ struct SearchView: View {
     @FocusState private var searchFocused: Bool
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: PilotSpacing.medium), count: 3)
-    private var stores: [Retailer] { category.stores.filter { !turnedOffStores.contains($0) } }
+    private var stores: [Retailer] { category.stores }
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var recentQueries: [String] {
         var seen = Set<String>()
@@ -307,15 +306,6 @@ struct SearchView: View {
     // Tapping the selected category again clears it, so the search goes back to all stores.
     private func select(_ item: ProductCategory) {
         category = category == item ? .all : item
-        turnedOffStores = []
-    }
-
-    private func toggle(_ store: Retailer) {
-        if turnedOffStores.contains(store) {
-            turnedOffStores.remove(store)
-        } else if stores.count > 1 {
-            turnedOffStores.insert(store)
-        }
     }
 
     private func searchNow() {
@@ -332,10 +322,7 @@ struct SearchView: View {
     }
 
     private var categoriesHint: LocalizedStringKey {
-        if category == .all {
-            return term.isEmpty ? "Pick a category to search only its stores" : "Searching all stores. Pick a category to go faster"
-        }
-        return "\(stores.count) of \(category.stores.count) stores selected"
+        category == .all ? "For faster search, select a category" : "Searching only \(stores.count) \(Text(category.name)) stores"
     }
 
     private var categories: some View {
@@ -354,9 +341,6 @@ struct SearchView: View {
                     .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
                     .contentTransition(.opacity)
             }
-            if category != .all {
-                storeChips.transition(.opacity.combined(with: .move(edge: .top)))
-            }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
                     Button { select(item) } label: {
@@ -370,17 +354,6 @@ struct SearchView: View {
         .smoothAnimation(value: term.isEmpty)
         .smoothAnimation(PilotMotion.quick, value: category)
         .sensoryFeedback(.selection, trigger: category)
-    }
-
-    private var storeChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: PilotSpacing.small) {
-                ForEach(category.stores) { store in
-                    StoreChip(store: store, isOn: !turnedOffStores.contains(store)) { toggle(store) }
-                }
-            }
-        }
-        .scrollClipDisabled()
     }
 
     private var savingsFooter: some View {
@@ -620,7 +593,7 @@ struct SearchView: View {
     }
 
     private func startSearch() {
-        guard !term.isEmpty, !stores.isEmpty else { return }
+        guard !term.isEmpty else { return }
         searchTask?.cancel()
         state.prepare(for: stores)
         screen = .results
