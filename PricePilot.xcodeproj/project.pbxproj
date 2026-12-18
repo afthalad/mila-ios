@@ -25,6 +25,7 @@
 		670BB0BD369E2424AC851527 /* BricolageGrotesque.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 52022A7F0F7D3AB8777CF6A0 /* BricolageGrotesque.ttf */; };
 		6EB2B34B8D5429DB4CC71212 /* TipPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3711FBBDE46A4AACD36AD086 /* TipPrompt.swift */; };
 		8F576E42DE964D9A051C1615 /* TipCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9132B4F97D8AF2110FFBE305 /* TipCard.swift */; };
+		A1B2C3D4E5F6071829304A5B /* StoreChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6071829304A5B6C /* StoreChip.swift */; };
 		94D524152531EE9BFE62C164 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D732324C8696CFF53ED14B /* App.swift */; };
 		95959340D7972A464BEC5B86 /* OfflineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B8B41BED2E85E60030DC16 /* OfflineView.swift */; };
 		A29AB60A305D5081C620449B /* GeneralSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FA48C5234ED2E143B33645EF /* GeneralSans-Medium.ttf */; };
@@ -70,6 +71,7 @@
 		8911B73B481AB1F3B8A7FF14 /* GeneralSans-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeneralSans-Semibold.ttf"; sourceTree = "<group>"; };
 		8CCB3D49015BC3C3D8B418FE /* OFL-BricolageGrotesque.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-BricolageGrotesque.txt"; sourceTree = "<group>"; };
 		9132B4F97D8AF2110FFBE305 /* TipCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipCard.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6071829304A5B6C /* StoreChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreChip.swift; sourceTree = "<group>"; };
 		92AE8AC990A3523FD5718FEB /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		95C18E0133BCA2A27BB7DB25 /* Matching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matching.swift; sourceTree = "<group>"; };
 		9BFDB1F6ECDA3858A2E90F22 /* MilaLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilaLogo.swift; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 				D6BCC40ED400DD00E0C68B42 /* SearchView.swift */,
 				C33EFAE2A6E2C4F1B6182304 /* Theme.swift */,
 				9132B4F97D8AF2110FFBE305 /* TipCard.swift */,
+				B2C3D4E5F6071829304A5B6C /* StoreChip.swift */,
 				3711FBBDE46A4AACD36AD086 /* TipPrompt.swift */,
 				1FA8159214802FA69B05A695 /* WebPageLoader.swift */,
 				F48CA9077D35324FD81A39BE /* Fonts */,
@@ -272,6 +275,7 @@
 				E33CF3C369EC1B2EB64DFCBB /* SearchView.swift in Sources */,
 				A46640CA1084BFFA1A53E674 /* Theme.swift in Sources */,
 				8F576E42DE964D9A051C1615 /* TipCard.swift in Sources */,
+				A1B2C3D4E5F6071829304A5B /* StoreChip.swift in Sources */,
 				6EB2B34B8D5429DB4CC71212 /* TipPrompt.swift in Sources */,
 				AD9B637881B06A2F6252FE27 /* WebPageLoader.swift in Sources */,
 			);

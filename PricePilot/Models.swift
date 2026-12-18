@@ -21,6 +21,7 @@ enum Retailer: String, CaseIterable, Codable, Identifiable, Sendable {
     case clickMart, wish, gameInk, myTechPoint, cameraFactory, shutterHouse
 
     static let computerStores: [Retailer] = [.laptopLK, .nanotek, .gameStreet, .chama, .incotech]
+    static let phoneStores: [Retailer] = [.lifeMobile, .idealz, .doctorMobile, .geniusMobile, .celltronics, .appleAsia, .smartMobile, .simplyTek, .appleMe, .techmart]
     static let fashionStores: [Retailer] = [.odel, .moose, .coolPlanet, .fashionBug, .springAndSummer, .thilakawardhana, .kellyFelder]
     static let shoeStores: [Retailer] = [.shoesLK, .cleats, .bata]
     static let beautyStores: [Retailer] = [.perfuma, .theClutch, .brandStore]

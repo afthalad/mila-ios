@@ -22,6 +22,8 @@ extension ProductCategory {
 
 struct CategoryCover: View {
     let category: ProductCategory
+    var isSelected = false
+
     var body: some View {
         VStack(spacing: PilotSpacing.small) {
             Color.clear
@@ -34,7 +36,19 @@ struct CategoryCover: View {
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: PilotRadius.large, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: PilotRadius.large, style: .continuous).strokeBorder(PilotColor.line))
+                .overlay(
+                    RoundedRectangle(cornerRadius: PilotRadius.large, style: .continuous)
+                        .strokeBorder(isSelected ? PilotColor.sky : PilotColor.line, lineWidth: isSelected ? 3 : 1)
+                )
+                .overlay(alignment: .topTrailing) {
+                    if isSelected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(PilotFont.headline)
+                            .foregroundStyle(.white, PilotColor.sky)
+                            .padding(PilotSpacing.small)
+                            .transition(.scale.combined(with: .opacity))
+                    }
+                }
             Text(category.name)
                 .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
                 .lineLimit(1).minimumScaleFactor(0.7)
@@ -42,6 +56,6 @@ struct CategoryCover: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(category.name))
-        .accessibilityAddTraits(.isButton)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 }

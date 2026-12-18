@@ -15,7 +15,8 @@ struct SearchView: View {
     @StateObject private var state = SearchState()
     @Query(sort: \SearchRecord.date, order: .reverse) private var history: [SearchRecord]
     @State private var query = ""
-    @State private var category: ProductCategory = .laptops
+    @State private var category: ProductCategory = .all
+    @State private var turnedOffStores: Set<Retailer> = []
     @State private var screen: SearchScreen = .home
     @State private var priceOrder: PriceOrder = .lowToHigh
     @State private var searchTask: Task<Void, Never>?
@@ -31,7 +32,7 @@ struct SearchView: View {
     @FocusState private var searchFocused: Bool
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: PilotSpacing.medium), count: 3)
-    private var stores: [Retailer] { Retailer.allCases }
+    private var stores: [Retailer] { category.stores.filter { !turnedOffStores.contains($0) } }
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var recentQueries: [String] {
         var seen = Set<String>()
@@ -255,21 +256,21 @@ struct SearchView: View {
                 .font(PilotFont.body)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .focused($searchFocused).submitLabel(.search)
-                .onSubmit { search(in: .all) }
+                .onSubmit { searchNow() }
             if !query.isEmpty {
                 Button { query = "" } label: {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(PilotColor.muted)
                 }
                 .accessibilityLabel("Clear search")
                 .transition(.scale.combined(with: .opacity))
-                Button { search(in: .all) } label: {
+                Button { searchNow() } label: {
                     Image(systemName: "arrow.right")
                         .font(PilotFont.headline).foregroundStyle(PilotColor.ink)
                         .frame(width: 38, height: 38)
                         .background(PilotColor.sky, in: Circle())
                 }
                 .buttonStyle(PressableButtonStyle())
-                .accessibilityLabel("Search all stores")
+                .accessibilityLabel(category == .all ? Text("Search all stores") : Text("Search selected stores"))
                 .transition(.scale.combined(with: .opacity))
             }
         }
@@ -303,21 +304,38 @@ struct SearchView: View {
         }
     }
 
-    private func search(in item: ProductCategory) {
-        if term.isEmpty || ProductCategory.isKeyword(term) {
-            query = item.randomKeyword(except: term)
+    // Tapping the selected category again clears it, so the search goes back to all stores.
+    private func select(_ item: ProductCategory) {
+        category = category == item ? .all : item
+        turnedOffStores = []
+    }
+
+    private func toggle(_ store: Retailer) {
+        if turnedOffStores.contains(store) {
+            turnedOffStores.remove(store)
+        } else if stores.count > 1 {
+            turnedOffStores.insert(store)
         }
+    }
+
+    private func searchNow() {
         searchFocused = false
-        category = item
         startSearch()
     }
 
+    // When the list is short, the selected category is still shown so the user can see it.
     private var visibleCategories: [ProductCategory] {
-        expanded ? ProductCategory.browsable : Array(ProductCategory.browsable.prefix(6))
+        if expanded { return ProductCategory.browsable }
+        let first = Array(ProductCategory.browsable.prefix(6))
+        if category == .all || first.contains(category) { return first }
+        return Array(first.prefix(5)) + [category]
     }
 
     private var categoriesHint: LocalizedStringKey {
-        term.isEmpty ? "Type a product, or tap a category to browse" : "Search all stores, or pick a category for “\(term)”"
+        if category == .all {
+            return term.isEmpty ? "Pick a category to search only its stores" : "Searching all stores. Pick a category to go faster"
+        }
+        return "\(stores.count) of \(category.stores.count) stores selected"
     }
 
     private var categories: some View {
@@ -327,7 +345,7 @@ struct SearchView: View {
                     sectionTitle("Categories")
                     Text(categoriesHint)
                         .font(PilotFont.caption)
-                        .foregroundStyle(term.isEmpty ? PilotColor.muted : PilotColor.savings)
+                        .foregroundStyle(category == .all ? PilotColor.muted : PilotColor.savings)
                         .lineLimit(1)
                         .contentTransition(.opacity)
                 }
@@ -336,10 +354,13 @@ struct SearchView: View {
                     .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
                     .contentTransition(.opacity)
             }
+            if category != .all {
+                storeChips.transition(.opacity.combined(with: .move(edge: .top)))
+            }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
-                    Button { search(in: item) } label: {
-                        CategoryCover(category: item)
+                    Button { select(item) } label: {
+                        CategoryCover(category: item, isSelected: item == category)
                     }
                     .buttonStyle(PressableButtonStyle())
                     .appearAnimation(index: index % 6)
@@ -347,6 +368,19 @@ struct SearchView: View {
             }
         }
         .smoothAnimation(value: term.isEmpty)
+        .smoothAnimation(PilotMotion.quick, value: category)
+        .sensoryFeedback(.selection, trigger: category)
+    }
+
+    private var storeChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: PilotSpacing.small) {
+                ForEach(category.stores) { store in
+                    StoreChip(store: store, isOn: !turnedOffStores.contains(store)) { toggle(store) }
+                }
+            }
+        }
+        .scrollClipDisabled()
     }
 
     private var savingsFooter: some View {
@@ -586,7 +620,7 @@ struct SearchView: View {
     }
 
     private func startSearch() {
-        guard !term.isEmpty else { return }
+        guard !term.isEmpty, !stores.isEmpty else { return }
         searchTask?.cancel()
         state.prepare(for: stores)
         screen = .results
