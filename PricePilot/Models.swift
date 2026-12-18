@@ -20,6 +20,8 @@ enum Retailer: String, CaseIterable, Codable, Identifiable, Sendable {
 
     case clickMart, wish, gameInk, myTechPoint, cameraFactory, shutterHouse
 
+    case greasemonkey, maxbo, elecshop, myPets, petmart, petBay, babyKingdom, babyCare, kidzCare
+
     static let computerStores: [Retailer] = [.laptopLK, .nanotek, .gameStreet, .chama, .incotech]
     static let phoneStores: [Retailer] = [.lifeMobile, .idealz, .doctorMobile, .geniusMobile, .celltronics, .appleAsia, .smartMobile, .simplyTek, .appleMe, .techmart]
     static let fashionStores: [Retailer] = [.odel, .moose, .coolPlanet, .fashionBug, .springAndSummer, .thilakawardhana, .kellyFelder]
@@ -27,17 +29,21 @@ enum Retailer: String, CaseIterable, Codable, Identifiable, Sendable {
     static let beautyStores: [Retailer] = [.perfuma, .theClutch, .brandStore]
     static let sportsStores: [Retailer] = [.hsHoldings, .eser, .ratnapuraStores, .gsSports, .cleats]
     static let cameraStores: [Retailer] = [.cameraLK, .cameraFactory, .shutterHouse]
-    static let focusedStores = Set(fashionStores + shoeStores + beautyStores + sportsStores + cameraStores
-                                   + [.vijithaYapa, .toyshop, .agc, .gameInk, .myTechPoint])
+    static let petStores: [Retailer] = [.myPets, .petmart, .petBay]
+    static let babyStores: [Retailer] = [.babyKingdom, .babyCare, .kidzCare]
+    static let focusedStores = Set(fashionStores + shoeStores + beautyStores + sportsStores + cameraStores + petStores + babyStores
+                                   + [.vijithaYapa, .toyshop, .agc, .gameInk, .myTechPoint, .greasemonkey])
     var needsBrowser: Bool { self == .chama || self == .odel }
     var isFocused: Bool { Self.focusedStores.contains(self) }
 
     var platform: StorePlatform? {
         switch self {
-        case .coolPlanet, .fashionBug, .springAndSummer, .thilakawardhana, .kellyFelder, .shoesLK, .cleats, .agc: .shopify
+        case .coolPlanet, .fashionBug, .springAndSummer, .thilakawardhana, .kellyFelder, .shoesLK, .cleats, .agc,
+             .myPets, .petmart, .petBay, .babyKingdom: .shopify
         case .moose, .bata, .perfuma, .theClutch, .brandStore, .hsHoldings, .eser, .vijithaYapa, .toyshop,
              .wasi, .ratnapuraStores, .gsSports,
-             .clickMart, .wish, .gameInk, .myTechPoint, .cameraFactory, .shutterHouse: .wooCommerce
+             .clickMart, .wish, .gameInk, .myTechPoint, .cameraFactory, .shutterHouse,
+             .greasemonkey, .maxbo, .elecshop, .babyCare, .kidzCare: .wooCommerce
         default: nil
         }
     }
@@ -94,6 +100,15 @@ enum Retailer: String, CaseIterable, Codable, Identifiable, Sendable {
         case .myTechPoint: "MyTechPoint"
         case .cameraFactory: "Camera Factory"
         case .shutterHouse: "Shutter House"
+        case .greasemonkey: "Greasemonkey"
+        case .maxbo: "Maxbo"
+        case .elecshop: "Elecshop"
+        case .myPets: "MyPets.lk"
+        case .petmart: "Petmart"
+        case .petBay: "PetBay"
+        case .babyKingdom: "Baby Kingdom"
+        case .babyCare: "BabyCare.lk"
+        case .kidzCare: "KidzCare"
         }
     }
     var host: String {
@@ -147,6 +162,15 @@ enum Retailer: String, CaseIterable, Codable, Identifiable, Sendable {
         case .myTechPoint: "mytechpoint.lk"
         case .cameraFactory: "camerafactory.lk"
         case .shutterHouse: "shutterhouse.lk"
+        case .greasemonkey: "greasemonkey.lk"
+        case .maxbo: "maxbo.lk"
+        case .elecshop: "elecshop.lk"
+        case .myPets: "mypets.lk"
+        case .petmart: "petmart.lk"
+        case .petBay: "petbay.lk"
+        case .babyKingdom: "babykingdom.lk"
+        case .babyCare: "babycare.lk"
+        case .kidzCare: "kidzcare.lk"
         }
     }
     var url: URL { URL(string: "https://\(host)")! }

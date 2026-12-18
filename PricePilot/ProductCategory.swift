@@ -6,7 +6,8 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
     case audio = "Audio", televisions = "TVs", smartwatches = "Smartwatches", wearables = "Wearables"
     case appliances = "Appliances", kitchen = "Kitchen", home = "Home", furniture = "Furniture"
     case beauty = "Beauty", fashion = "Fashion", shoes = "Shoes", sports = "Sports"
-    case bicycles = "Bicycles", auto = "Auto", books = "Books", toys = "Toys"
+    case bicycles = "Bicycles", automobile = "Automobile", books = "Books", toys = "Toys"
+    case pets = "Pets", baby = "Baby", tools = "Tools"
     case all = "All stores"
     var id: String { rawValue }
     var index: Int { Self.allCases.firstIndex(of: self)! }
@@ -31,9 +32,12 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
         case .shoes: Retailer.shoeStores + [.odel, .daraz]
         case .sports: Retailer.sportsStores + [.daraz, .kapruka]
         case .bicycles: Retailer.sportsStores + [.singer, .abans, .daraz, .kapruka]
-        case .auto: electronics + marketplaces
+        case .automobile: [.greasemonkey, .maxbo, .elecshop] + electronics + marketplaces
         case .books: [.vijithaYapa, .kapruka, .daraz]
         case .toys: [.toyshop, .kapruka, .daraz, .wish]
+        case .pets: Retailer.petStores + [.kapruka, .daraz]
+        case .baby: Retailer.babyStores + [.kapruka, .daraz, .wish]
+        case .tools: [.maxbo, .elecshop] + marketplaces
         case .all: Retailer.allCases
         }
         var seen = Set<Retailer>()
@@ -64,9 +68,12 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
         case .shoes: ["nike air force 1", "adidas samba", "nike air max 90", "skechers go walk", "adidas ultraboost", "puma suede", "crocs classic clog", "new balance 550"]
         case .sports: ["kookaburra cricket bat", "yonex badminton racket", "adidas football", "nivia football", "dumbbell set", "yoga mat", "spalding basketball", "skipping rope"]
         case .bicycles: ["mountain bike", "kids bicycle", "road bike", "bmx bicycle", "folding bicycle", "electric bicycle"]
-        case .auto: ["70mai dash cam", "tyre inflator", "car vacuum cleaner", "motorbike helmet", "car phone holder", "jump starter"]
+        case .automobile: ["engine oil", "car battery", "70mai dash cam", "tyre inflator", "jump starter", "car shampoo", "car vacuum cleaner", "motorbike helmet", "car phone holder", "wiper blade"]
         case .books: ["harry potter", "atomic habits", "rich dad poor dad", "the alchemist", "ikigai", "psychology of money", "sapiens"]
         case .toys: ["lego classic", "lego technic", "hot wheels", "barbie doll", "rubiks cube", "rc car", "uno cards", "monopoly"]
+        case .pets: ["royal canin", "pedigree dog food", "whiskas cat food", "drools", "cat litter", "dog shampoo", "dog leash", "cat toy"]
+        case .baby: ["baby stroller", "baby diapers", "baby car seat", "feeding bottle", "baby walker", "baby carrier", "baby wipes", "high chair"]
+        case .tools: ["cordless drill", "angle grinder", "impact drill", "tool kit", "jigsaw", "pressure washer", "multimeter", "screwdriver set"]
         case .all: []
         }
     }
@@ -96,9 +103,12 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
         case .shoes: ["shoe", "sneaker", "boot", "trainer"]
         case .sports: ["sport", "basketball", "football", "cricket", "fitness"]
         case .bicycles: ["bicycle", "bike", "cycle"]
-        case .auto: ["car", "auto", "vehicle", "headlight", "tyre"]
+        case .automobile: ["car", "auto", "vehicle", "motor", "bike", "headlight", "tyre", "tire", "battery", "engine", "oil", "wiper", "helmet", "dash cam", "inflator", "jump starter", "holder"]
         case .books: ["book", "novel", "textbook"]
         case .toys: ["toy", "lego", "doll", "puzzle"]
+        case .pets: ["pet", "dog", "cat", "puppy", "kitten", "bird", "fish", "litter", "leash", "collar"]
+        case .baby: ["baby", "infant", "toddler", "newborn", "diaper", "stroller", "pram", "feeding", "walker", "nursery"]
+        case .tools: ["drill", "grinder", "saw", "tool", "wrench", "spanner", "screwdriver", "hammer", "multimeter", "washer", "blower", "sander", "welding"]
         case .all: []
         }
     }

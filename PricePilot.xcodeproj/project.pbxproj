@@ -41,6 +41,7 @@
 		D430EF68D373FF2708D1CBD3 /* RadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440CBEF9663586DDFCEB6E97 /* RadarView.swift */; };
 		D5503FE210EAAF282C9AF88C /* CategoryCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E18304A0FC3A639DA9B4EE2 /* CategoryCover.swift */; };
 		C0A7E61F2B3D4E5F60718293 /* CategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E61F2B3D4E5F60718294 /* CategoryView.swift */; };
+		C0A7E61F2B3D4E5F60718295 /* CategoryTipCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E61F2B3D4E5F60718296 /* CategoryTipCard.swift */; };
 		E2CEB3BBF76B2A48203A74F5 /* SearchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66C97C525E0AF8F663546B6 /* SearchState.swift */; };
 		E33CF3C369EC1B2EB64DFCBB /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BCC40ED400DD00E0C68B42 /* SearchView.swift */; };
 		EE5E6689BBEEB5D920A65DB8 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE3ECA336525AB0EEB935AD /* NetworkMonitor.swift */; };
@@ -69,6 +70,7 @@
 		57420DB79B8A56E8078B4FF8 /* ReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPrompt.swift; sourceTree = "<group>"; };
 		6E18304A0FC3A639DA9B4EE2 /* CategoryCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCover.swift; sourceTree = "<group>"; };
 		C0A7E61F2B3D4E5F60718294 /* CategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryView.swift; sourceTree = "<group>"; };
+		C0A7E61F2B3D4E5F60718296 /* CategoryTipCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryTipCard.swift; sourceTree = "<group>"; };
 		8911B73B481AB1F3B8A7FF14 /* GeneralSans-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeneralSans-Semibold.ttf"; sourceTree = "<group>"; };
 		8CCB3D49015BC3C3D8B418FE /* OFL-BricolageGrotesque.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-BricolageGrotesque.txt"; sourceTree = "<group>"; };
 		9132B4F97D8AF2110FFBE305 /* TipCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipCard.swift; sourceTree = "<group>"; };
@@ -125,6 +127,7 @@
 				BCF092234B747BC427EF42F3 /* Assets.xcassets */,
 				6E18304A0FC3A639DA9B4EE2 /* CategoryCover.swift */,
 				C0A7E61F2B3D4E5F60718294 /* CategoryView.swift */,
+				C0A7E61F2B3D4E5F60718296 /* CategoryTipCard.swift */,
 				4A3F7D9E30CEF7233367618C /* DeveloperView.swift */,
 				1F0E695DEEC0BB765ACA5498 /* GeneralSans-Bold.ttf */,
 				FA48C5234ED2E143B33645EF /* GeneralSans-Medium.ttf */,
@@ -256,6 +259,7 @@
 				0723A6965A435F3C808448AC /* AppLanguage.swift in Sources */,
 				D5503FE210EAAF282C9AF88C /* CategoryCover.swift in Sources */,
 				C0A7E61F2B3D4E5F60718293 /* CategoryView.swift in Sources */,
+				C0A7E61F2B3D4E5F60718295 /* CategoryTipCard.swift in Sources */,
 				079FD445F05A732FD249048F /* DeveloperView.swift in Sources */,
 				ADA9922710107E36A3938283 /* HeroBackdrop.swift in Sources */,
 				19D930AB602B8CD4370DC1D6 /* Matching.swift in Sources */,

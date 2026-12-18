@@ -11,12 +11,7 @@ struct CategoryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: PilotSpacing.extraLarge) {
-                VStack(alignment: .leading, spacing: PilotSpacing.small) {
-                    searchField
-                    Text("Searching only \(category.stores.count) \(Text(category.name)) stores")
-                        .font(PilotFont.caption).foregroundStyle(PilotColor.savings)
-                        .padding(.horizontal, PilotSpacing.large)
-                }
+                searchField
                 VStack(alignment: .leading, spacing: PilotSpacing.medium) {
                     Text("Popular").font(PilotFont.headline).foregroundStyle(PilotColor.ink)
                     LazyVStack(spacing: PilotSpacing.small) {

@@ -6,7 +6,7 @@ import SwiftUI
 
     static func image(for category: ProductCategory) -> UIImage? {
         if let image = images[category] { return image }
-        guard let sheet else { return nil }
+        guard let sheet, category.index < 24 else { return nil }
         let width = sheet.width / 6, height = sheet.height / 4
         let rect = CGRect(x: category.index % 6 * width, y: category.index / 6 * height, width: width, height: height)
         guard let cropped = sheet.cropping(to: rect) else { return nil }
@@ -18,6 +18,24 @@ import SwiftUI
 
 extension ProductCategory {
     var name: LocalizedStringKey { LocalizedStringKey(rawValue) }
+
+    var symbolName: String {
+        switch self {
+        case .pets: "pawprint.fill"
+        case .baby: "stroller.fill"
+        case .tools: "wrench.and.screwdriver.fill"
+        default: "bag.fill"
+        }
+    }
+
+    var symbolColor: Color {
+        switch self {
+        case .pets: PilotColor.tangerine
+        case .baby: PilotColor.grape
+        case .tools: PilotColor.cobalt
+        default: PilotColor.skyDeep
+        }
+    }
 }
 
 struct CategoryCover: View {
@@ -31,7 +49,12 @@ struct CategoryCover: View {
                     if let image = CategoryCoverImages.image(for: category) {
                         Image(uiImage: image).resizable().scaledToFill()
                     } else {
-                        PilotColor.surface
+                        ZStack {
+                            category.symbolColor.opacity(0.14)
+                            Image(systemName: category.symbolName)
+                                .font(.system(size: 44, weight: .semibold))
+                                .foregroundStyle(category.symbolColor)
+                        }
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: PilotRadius.large, style: .continuous))
