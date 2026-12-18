@@ -3,12 +3,18 @@ import SwiftUI
 @MainActor private enum CategoryCoverImages {
     private static var images: [ProductCategory: UIImage] = [:]
     private static let sheet = UIImage(named: "CategoryCovers")?.cgImage
+    private static let columns = 6
 
     static func image(for category: ProductCategory) -> UIImage? {
         if let image = images[category] { return image }
-        guard let sheet, category.index < 24 else { return nil }
-        let width = sheet.width / 6, height = sheet.height / 4
-        let rect = CGRect(x: category.index % 6 * width, y: category.index / 6 * height, width: width, height: height)
+        if let own = UIImage(named: "Cover\(category.rawValue)") {
+            images[category] = own
+            return own
+        }
+        guard let sheet else { return nil }
+        let size = sheet.width / columns
+        guard category.index < sheet.height / size * columns else { return nil }
+        let rect = CGRect(x: category.index % columns * size, y: category.index / columns * size, width: size, height: size)
         guard let cropped = sheet.cropping(to: rect) else { return nil }
         let image = UIImage(cgImage: cropped)
         images[category] = image

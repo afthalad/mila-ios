@@ -171,8 +171,10 @@ struct SearchView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
-            if !searchFocused {
-                savingsFooter.transition(.move(edge: .bottom).combined(with: .opacity))
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !searchFocused {
+                    savingsFooter.transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -352,6 +354,15 @@ struct SearchView: View {
     }
 
     private var savingsFooter: some View {
+        footerSummary
+            .padding(.horizontal, PilotSpacing.screen)
+            .padding(.vertical, PilotSpacing.medium)
+            .frame(maxWidth: .infinity)
+            .background(.ultraThinMaterial)
+            .accessibilityElement(children: .combine)
+    }
+
+    private var footerSummary: some View {
         HStack {
             TimelineView(.everyMinute) { timeline in
                 Text("Updated at: \(timeline.date.formatted(date: .omitted, time: .shortened))")
@@ -370,11 +381,6 @@ struct SearchView: View {
         }
         .font(PilotFont.callout)
         .monospacedDigit()
-        .padding(.horizontal, PilotSpacing.screen)
-        .padding(.vertical, PilotSpacing.medium)
-        .background(PilotColor.background)
-        .overlay(alignment: .top) { Rectangle().fill(PilotColor.line).frame(height: 1) }
-        .accessibilityElement(children: .combine)
     }
 
     private var loading: some View {
