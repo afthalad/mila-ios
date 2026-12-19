@@ -358,7 +358,7 @@ struct SearchView: View {
             .padding(.horizontal, PilotSpacing.screen)
             .padding(.vertical, PilotSpacing.medium)
             .frame(maxWidth: .infinity)
-            .background(.ultraThinMaterial)
+            .background(PilotColor.background)
             .accessibilityElement(children: .combine)
     }
 
