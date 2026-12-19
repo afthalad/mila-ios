@@ -1,6 +1,278 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Next" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඊළඟ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அடுத்து"
+          }
+        }
+      }
+    },
+    "New categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අලුත් කාණ්ඩ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதிய வகைகள்"
+          }
+        }
+      }
+    },
+    "Now you can also compare prices for Automobile, Pets, Baby and Tools, with new stores for each." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "දැන් ඔබට වාහන, සුරතල් සතුන්, ළදරු සහ උපකරණ සඳහාද මිල සංසන්දනය කළ හැකිය, ඒ සෑම එකකටම අලුත් කඩ සමඟ."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இப்போது வாகனங்கள், செல்லப்பிராணிகள், குழந்தை மற்றும் கருவிகளுக்கும் விலைகளை ஒப்பிடலாம், ஒவ்வொன்றுக்கும் புதிய கடைகளுடன்."
+          }
+        }
+      }
+    },
+    "Hang on! Mila is still checking stores for the lowest price." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පොඩ්ඩක් ඉන්න! Mila තවමත් අඩුම මිල සඳහා කඩ පරීක්ෂා කරමින් සිටී."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சற்றுப் பொறுங்கள்! Mila இன்னும் குறைந்த விலைக்காக கடைகளைச் சரிபார்க்கிறது."
+          }
+        }
+      }
+    },
+    "Automobile" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වාහන"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வாகனங்கள்"
+          }
+        }
+      }
+    },
+    "Pets" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සුරතල් සතුන්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செல்லப்பிராணிகள்"
+          }
+        }
+      }
+    },
+    "Baby" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ළදරු"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குழந்தை"
+          }
+        }
+      }
+    },
+    "Tools" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "උපකරණ"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கருவிகள்"
+          }
+        }
+      }
+    },
+    "NEW" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "අලුත්"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதியது"
+          }
+        }
+      }
+    },
+    "Faster category search" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වේගවත් කාණ්ඩ සෙවීම"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வேகமான வகை தேடல்"
+          }
+        }
+      }
+    },
+    "Tap a category to see popular products. Mila searches only the stores that sell them, so you get results faster." : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ජනප්‍රිය භාණ්ඩ බැලීමට කාණ්ඩයක් තට්ටු කරන්න. Mila ඒවා විකුණන කඩවල පමණක් සොයන නිසා, ඔබට ප්‍රතිඵල ඉක්මනින් ලැබේ."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பிரபலமான பொருட்களைப் பார்க்க ஒரு வகையைத் தட்டுங்கள். Mila அவற்றை விற்கும் கடைகளில் மட்டும் தேடுவதால், உங்களுக்கு முடிவுகள் வேகமாகக் கிடைக்கும்."
+          }
+        }
+      }
+    },
+    "Got it" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "හරි"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சரி"
+          }
+        }
+      }
+    },
+    "Search in %@" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ තුළ සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ இல் தேடுங்கள்"
+          }
+        }
+      }
+    },
+    "Popular" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ජනප්‍රිය"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பிரபலமானவை"
+          }
+        }
+      }
+    },
+    "For faster search, select a category" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඉක්මනින් සෙවීමට, කාණ්ඩයක් තෝරන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வேகமாகத் தேட, ஒரு வகையைத் தேர்ந்தெடுங்கள்"
+          }
+        }
+      }
+    },
+    "Search this product" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මෙම භාණ්ඩය සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்தப் பொருளைத் தேடுங்கள்"
+          }
+        }
+      }
+    },
+    "Search selected stores" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "තෝරාගත් කඩවල සොයන්න"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தேர்ந்தெடுத்த கடைகளில் தேடுங்கள்"
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "en" : {

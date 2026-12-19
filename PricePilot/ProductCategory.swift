@@ -6,13 +6,46 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
     case audio = "Audio", televisions = "TVs", smartwatches = "Smartwatches", wearables = "Wearables"
     case appliances = "Appliances", kitchen = "Kitchen", home = "Home", furniture = "Furniture"
     case beauty = "Beauty", fashion = "Fashion", shoes = "Shoes", sports = "Sports"
-    case bicycles = "Bicycles", auto = "Auto", books = "Books", toys = "Toys"
+    case bicycles = "Bicycles", automobile = "Automobile", books = "Books", toys = "Toys"
+    case pets = "Pets", baby = "Baby", tools = "Tools"
     case all = "All stores"
     var id: String { rawValue }
     var index: Int { Self.allCases.firstIndex(of: self)! }
     static let browsable = allCases.filter { $0 != .all }
 
-    var keywords: [String] {
+    // The stores that sell this category. Searching only these is much faster than asking every store.
+    var stores: [Retailer] {
+        let computers = Retailer.computerStores + [.myTechPoint, .clickMart]
+        let appleShops: [Retailer] = [.idealz, .appleAsia, .appleMe, .simplyTek]
+        let electronics: [Retailer] = [.abans, .singer, .softlogic, .singhagiri]
+        let marketplaces: [Retailer] = [.daraz, .kapruka, .wasi, .wish]
+        let list: [Retailer] = switch self {
+        case .laptops, .desktops: computers + appleShops + electronics + marketplaces
+        case .monitors, .components: computers + marketplaces
+        case .phones, .tablets, .smartwatches, .wearables: Retailer.phoneStores + electronics + marketplaces + [.clickMart]
+        case .gaming: computers + [.gameInk] + electronics + marketplaces
+        case .cameras: Retailer.cameraStores + electronics + marketplaces
+        case .audio: Retailer.phoneStores + computers + electronics + marketplaces
+        case .televisions, .appliances, .kitchen, .home, .furniture: electronics + marketplaces + [.clickMart]
+        case .beauty: Retailer.beautyStores + [.odel, .daraz, .kapruka]
+        case .fashion: Retailer.fashionStores + [.daraz, .kapruka]
+        case .shoes: Retailer.shoeStores + [.odel, .daraz]
+        case .sports: Retailer.sportsStores + [.daraz, .kapruka]
+        case .bicycles: Retailer.sportsStores + [.singer, .abans, .daraz, .kapruka]
+        case .automobile: [.greasemonkey, .maxbo, .elecshop] + electronics + marketplaces
+        case .books: [.vijithaYapa, .kapruka, .daraz]
+        case .toys: [.toyshop, .kapruka, .daraz, .wish]
+        case .pets: Retailer.petStores + [.kapruka, .daraz]
+        case .baby: Retailer.babyStores + [.kapruka, .daraz, .wish]
+        case .tools: [.maxbo, .elecshop] + marketplaces
+        case .all: Retailer.allCases
+        }
+        var seen = Set<Retailer>()
+        return list.filter { seen.insert($0).inserted }
+    }
+
+    // Popular products shown when a category is selected. Tapping one searches it.
+    var popularProducts: [String] {
         switch self {
         case .laptops: ["macbook air m4", "macbook air m3", "macbook pro m4", "hp victus 15", "asus vivobook 15", "lenovo ideapad slim 3", "dell inspiron 15", "asus tuf gaming a15", "lenovo loq", "acer aspire 7"]
         case .phones: ["iphone 17", "iphone 16", "iphone 15", "samsung galaxy s25 ultra", "samsung galaxy s25", "samsung galaxy a56", "samsung galaxy a36", "samsung galaxy a16", "redmi note 14", "google pixel 9"]
@@ -35,20 +68,14 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
         case .shoes: ["nike air force 1", "adidas samba", "nike air max 90", "skechers go walk", "adidas ultraboost", "puma suede", "crocs classic clog", "new balance 550"]
         case .sports: ["kookaburra cricket bat", "yonex badminton racket", "adidas football", "nivia football", "dumbbell set", "yoga mat", "spalding basketball", "skipping rope"]
         case .bicycles: ["mountain bike", "kids bicycle", "road bike", "bmx bicycle", "folding bicycle", "electric bicycle"]
-        case .auto: ["70mai dash cam", "tyre inflator", "car vacuum cleaner", "motorbike helmet", "car phone holder", "jump starter"]
+        case .automobile: ["engine oil", "car battery", "70mai dash cam", "tyre inflator", "jump starter", "car shampoo", "car vacuum cleaner", "motorbike helmet", "car phone holder", "wiper blade"]
         case .books: ["harry potter", "atomic habits", "rich dad poor dad", "the alchemist", "ikigai", "psychology of money", "sapiens"]
         case .toys: ["lego classic", "lego technic", "hot wheels", "barbie doll", "rubiks cube", "rc car", "uno cards", "monopoly"]
-        case .all: Self.browsable.flatMap(\.keywords)
+        case .pets: ["royal canin", "pedigree dog food", "whiskas cat food", "drools", "cat litter", "dog shampoo", "dog leash", "cat toy"]
+        case .baby: ["baby stroller", "baby diapers", "baby car seat", "feeding bottle", "baby walker", "baby carrier", "baby wipes", "high chair"]
+        case .tools: ["cordless drill", "angle grinder", "impact drill", "tool kit", "jigsaw", "pressure washer", "multimeter", "screwdriver set"]
+        case .all: []
         }
-    }
-
-    static func isKeyword(_ term: String) -> Bool {
-        all.keywords.contains(term.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
-    }
-
-    func randomKeyword(except term: String = "") -> String {
-        let skipped = term.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return keywords.filter { $0 != skipped }.randomElement() ?? keywords[0]
     }
 
     // The retailer sites are general catalogs. These hints prevent a broad search
@@ -76,9 +103,12 @@ enum ProductCategory: String, CaseIterable, Identifiable, Sendable {
         case .shoes: ["shoe", "sneaker", "boot", "trainer"]
         case .sports: ["sport", "basketball", "football", "cricket", "fitness"]
         case .bicycles: ["bicycle", "bike", "cycle"]
-        case .auto: ["car", "auto", "vehicle", "headlight", "tyre"]
+        case .automobile: ["car", "auto", "vehicle", "motor", "bike", "headlight", "tyre", "tire", "battery", "engine", "oil", "wiper", "helmet", "dash cam", "inflator", "jump starter", "holder"]
         case .books: ["book", "novel", "textbook"]
         case .toys: ["toy", "lego", "doll", "puzzle"]
+        case .pets: ["pet", "dog", "cat", "puppy", "kitten", "bird", "fish", "litter", "leash", "collar"]
+        case .baby: ["baby", "infant", "toddler", "newborn", "diaper", "stroller", "pram", "feeding", "walker", "nursery"]
+        case .tools: ["drill", "grinder", "saw", "tool", "wrench", "spanner", "screwdriver", "hammer", "multimeter", "washer", "blower", "sander", "welding"]
         case .all: []
         }
     }

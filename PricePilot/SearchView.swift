@@ -15,7 +15,8 @@ struct SearchView: View {
     @StateObject private var state = SearchState()
     @Query(sort: \SearchRecord.date, order: .reverse) private var history: [SearchRecord]
     @State private var query = ""
-    @State private var category: ProductCategory = .laptops
+    @State private var category: ProductCategory = .all
+    @State private var openedCategory: ProductCategory?
     @State private var screen: SearchScreen = .home
     @State private var priceOrder: PriceOrder = .lowToHigh
     @State private var searchTask: Task<Void, Never>?
@@ -31,7 +32,7 @@ struct SearchView: View {
     @FocusState private var searchFocused: Bool
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: PilotSpacing.medium), count: 3)
-    private var stores: [Retailer] { Retailer.allCases }
+    private var stores: [Retailer] { category.stores }
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var recentQueries: [String] {
         var seen = Set<String>()
@@ -64,6 +65,9 @@ struct SearchView: View {
                 wasSearching && !isSearching && !state.offers.isEmpty ? .success : nil
             }
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $openedCategory) { item in
+                CategoryView(category: item) { product in search(product, in: item) }
+            }
         }
         .overlay {
             if showingTip {
@@ -71,7 +75,7 @@ struct SearchView: View {
                     Color.black.opacity(0.45).ignoresSafeArea()
                         .onTapGesture { showingTip = false }
                     TipCard(
-                        onUnderstand: {
+                        onDone: {
                             TipPrompt.markSeen()
                             showingTip = false
                         },
@@ -104,6 +108,7 @@ struct SearchView: View {
         }
         .onChange(of: screen) { previous, next in
             if previous == .results && next == .home { askForReview() }
+            if next == .home { category = .all }
         }
         .sheet(item: $selectedOffer) { offer in
             OfferSheet(offer: offer, suggestion: offer.id == lowestOffer?.id ? potentialSaving : nil)
@@ -166,8 +171,10 @@ struct SearchView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
-            if !searchFocused {
-                savingsFooter.transition(.move(edge: .bottom).combined(with: .opacity))
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !searchFocused {
+                    savingsFooter.transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -255,14 +262,14 @@ struct SearchView: View {
                 .font(PilotFont.body)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .focused($searchFocused).submitLabel(.search)
-                .onSubmit { search(in: .all) }
+                .onSubmit { searchNow() }
             if !query.isEmpty {
                 Button { query = "" } label: {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(PilotColor.muted)
                 }
                 .accessibilityLabel("Clear search")
                 .transition(.scale.combined(with: .opacity))
-                Button { search(in: .all) } label: {
+                Button { searchNow() } label: {
                     Image(systemName: "arrow.right")
                         .font(PilotFont.headline).foregroundStyle(PilotColor.ink)
                         .frame(width: 38, height: 38)
@@ -303,12 +310,15 @@ struct SearchView: View {
         }
     }
 
-    private func search(in item: ProductCategory) {
-        if term.isEmpty || ProductCategory.isKeyword(term) {
-            query = item.randomKeyword(except: term)
-        }
-        searchFocused = false
+    private func search(_ product: String, in item: ProductCategory) {
         category = item
+        query = product
+        openedCategory = nil
+        startSearch()
+    }
+
+    private func searchNow() {
+        searchFocused = false
         startSearch()
     }
 
@@ -316,20 +326,15 @@ struct SearchView: View {
         expanded ? ProductCategory.browsable : Array(ProductCategory.browsable.prefix(6))
     }
 
-    private var categoriesHint: LocalizedStringKey {
-        term.isEmpty ? "Type a product, or tap a category to browse" : "Search all stores, or pick a category for “\(term)”"
-    }
-
     private var categories: some View {
         VStack(alignment: .leading, spacing: PilotSpacing.large) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     sectionTitle("Categories")
-                    Text(categoriesHint)
+                    Text("For faster search, select a category")
                         .font(PilotFont.caption)
-                        .foregroundStyle(term.isEmpty ? PilotColor.muted : PilotColor.savings)
+                        .foregroundStyle(PilotColor.muted)
                         .lineLimit(1)
-                        .contentTransition(.opacity)
                 }
                 Spacer()
                 Button(expanded ? LocalizedStringKey("Show less") : LocalizedStringKey("See all")) { expanded.toggle() }
@@ -338,7 +343,7 @@ struct SearchView: View {
             }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
-                    Button { search(in: item) } label: {
+                    Button { openedCategory = item } label: {
                         CategoryCover(category: item)
                     }
                     .buttonStyle(PressableButtonStyle())
@@ -346,10 +351,18 @@ struct SearchView: View {
                 }
             }
         }
-        .smoothAnimation(value: term.isEmpty)
     }
 
     private var savingsFooter: some View {
+        footerSummary
+            .padding(.horizontal, PilotSpacing.screen)
+            .padding(.vertical, PilotSpacing.medium)
+            .frame(maxWidth: .infinity)
+            .background(PilotColor.background)
+            .accessibilityElement(children: .combine)
+    }
+
+    private var footerSummary: some View {
         HStack {
             TimelineView(.everyMinute) { timeline in
                 Text("Updated at: \(timeline.date.formatted(date: .omitted, time: .shortened))")
@@ -368,11 +381,6 @@ struct SearchView: View {
         }
         .font(PilotFont.callout)
         .monospacedDigit()
-        .padding(.horizontal, PilotSpacing.screen)
-        .padding(.vertical, PilotSpacing.medium)
-        .background(PilotColor.background)
-        .overlay(alignment: .top) { Rectangle().fill(PilotColor.line).frame(height: 1) }
-        .accessibilityElement(children: .combine)
     }
 
     private var loading: some View {
@@ -415,20 +423,21 @@ struct SearchView: View {
     }
 
     private var waitCard: some View {
-        VStack(spacing: PilotSpacing.extraSmall) {
-            Label {
-                Text(wait == .long
-                     ? LocalizedStringKey("Worth the wait! Mila is checking every store for today’s lowest price.")
-                     : LocalizedStringKey("Almost there. A few stores are slow to answer."))
-            } icon: {
-                Image(systemName: "hourglass").foregroundStyle(PilotColor.skyDeep)
-            }
-            .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
+        VStack(spacing: PilotSpacing.small) {
+            Image(systemName: "hourglass")
+                .font(PilotFont.headline).foregroundStyle(PilotColor.skyDeep)
+                .accessibilityHidden(true)
+            Text(wait == .long
+                 ? LocalizedStringKey("Hang on! Mila is still checking stores for the lowest price.")
+                 : LocalizedStringKey("Almost there. A few stores are slow to answer."))
+                .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
+                .fixedSize(horizontal: false, vertical: true)
             Text("\(state.completed) of \(stores.count) stores checked")
                 .font(PilotFont.caption).foregroundStyle(PilotColor.muted)
                 .contentTransition(.numericText())
         }
         .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, PilotSpacing.large)
         .padding(.vertical, PilotSpacing.medium)
         .frame(maxWidth: 360)
@@ -582,6 +591,10 @@ struct SearchView: View {
 
     private func cancelSearch() {
         searchTask?.cancel()
+        if category != .all {
+            openedCategory = category
+            query = ""
+        }
         screen = .home
     }
 
