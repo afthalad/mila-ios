@@ -8,7 +8,6 @@ struct PricePilotApp: App {
 
     init() {
         URLCache.shared = URLCache(memoryCapacity: 40_000_000, diskCapacity: 200_000_000)
-        Analytics.start()
     }
 
     var body: some Scene {

@@ -16,10 +16,7 @@ struct CategoryView: View {
                     Text("Popular").font(PilotFont.headline).foregroundStyle(PilotColor.ink)
                     LazyVStack(spacing: PilotSpacing.small) {
                         ForEach(Array(category.popularProducts.enumerated()), id: \.element) { index, product in
-                            Button {
-                                Analytics.track("popular_product_tapped", ["category": category.rawValue, "product": product])
-                                onSearch(product)
-                            } label: {
+                            Button { onSearch(product) } label: {
                                 productRow(product)
                             }
                             .buttonStyle(PressableButtonStyle())
@@ -88,7 +85,6 @@ struct CategoryView: View {
 
     private func searchTyped() {
         guard !term.isEmpty else { return }
-        Analytics.track("category_search_typed", ["category": category.rawValue])
         searchFocused = false
         onSearch(term)
     }

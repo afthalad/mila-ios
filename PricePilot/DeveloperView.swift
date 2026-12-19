@@ -85,49 +85,32 @@ struct DeveloperView: View {
     }
 
     private var contactButtons: some View {
-        HStack(spacing: PilotSpacing.large) {
-            contactLink(label: "LinkedIn", url: URL(string: "https://www.linkedin.com/in/afthal-ahmadh/")!,
-                        fill: PilotColor.cobalt, iconColor: .white) {
+        HStack(spacing: PilotSpacing.extraLarge) {
+            contactButton(label: "LinkedIn", url: URL(string: "https://www.linkedin.com/in/afthal-ahmadh/")!,
+                          fill: PilotColor.cobalt, iconColor: .white) {
                 Text("in").font(.system(size: 22, weight: .heavy, design: .rounded))
             }
-            contactLink(label: "Email", url: URL(string: "mailto:ahmatafthal@gmail.com")!,
-                        fill: PilotColor.lime, iconColor: PilotColor.ink) {
+            contactButton(label: "Email", url: URL(string: "mailto:ahmatafthal@gmail.com")!,
+                          fill: PilotColor.lime, iconColor: PilotColor.ink) {
                 Image(systemName: "envelope.fill").font(.system(size: 20, weight: .semibold))
             }
-            Button(action: askForFeedback) {
-                contactLabel(label: "Feedback", fill: PilotColor.sunny, iconColor: PilotColor.ink) {
-                    Image(systemName: "bubble.left.and.text.bubble.right.fill").font(.system(size: 18, weight: .semibold))
-                }
-            }
-            .buttonStyle(PressableButtonStyle())
-            .accessibilityLabel(Text("Feedback"))
         }
     }
 
-    private func askForFeedback() {
-        dismiss()
-        Analytics.track("feedback_requested")
-    }
-
-    private func contactLink<Icon: View>(label: LocalizedStringKey, url: URL, fill: Color, iconColor: Color,
-                                         @ViewBuilder icon: () -> Icon) -> some View {
+    private func contactButton<Icon: View>(label: LocalizedStringKey, url: URL, fill: Color, iconColor: Color,
+                                           @ViewBuilder icon: () -> Icon) -> some View {
         Link(destination: url) {
-            contactLabel(label: label, fill: fill, iconColor: iconColor, icon: icon)
+            VStack(spacing: PilotSpacing.small) {
+                icon()
+                    .foregroundStyle(iconColor)
+                    .frame(width: 60, height: 60)
+                    .background(fill, in: Circle())
+                    .overlay(Circle().strokeBorder(PilotColor.ink, lineWidth: 1))
+                Text(label).font(PilotFont.caption).foregroundStyle(PilotColor.muted)
+            }
         }
         .buttonStyle(PressableButtonStyle())
         .accessibilityLabel(Text(label))
-    }
-
-    private func contactLabel<Icon: View>(label: LocalizedStringKey, fill: Color, iconColor: Color,
-                                          @ViewBuilder icon: () -> Icon) -> some View {
-        VStack(spacing: PilotSpacing.small) {
-            icon()
-                .foregroundStyle(iconColor)
-                .frame(width: 60, height: 60)
-                .background(fill, in: Circle())
-                .overlay(Circle().strokeBorder(PilotColor.ink, lineWidth: 1))
-            Text(label).font(PilotFont.caption).foregroundStyle(PilotColor.muted)
-        }
     }
 }
 

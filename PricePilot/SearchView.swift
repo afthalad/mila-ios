@@ -76,7 +76,6 @@ struct SearchView: View {
                         .onTapGesture { showingTip = false }
                     TipCard(
                         onDone: {
-                            Analytics.track("whats_new_finished")
                             TipPrompt.markSeen()
                             showingTip = false
                         },
@@ -105,10 +104,7 @@ struct SearchView: View {
             )
         }
         .onChange(of: state.searching) { wasSearching, isSearching in
-            if wasSearching && !isSearching {
-                Analytics.track("search_finished", ["category": category.rawValue, "offers": state.offers.count])
-                if !state.offers.isEmpty { ReviewPrompt.recordSearch() }
-            }
+            if wasSearching && !isSearching && !state.offers.isEmpty { ReviewPrompt.recordSearch() }
         }
         .onChange(of: screen) { previous, next in
             if previous == .results && next == .home { askForReview() }
@@ -347,10 +343,7 @@ struct SearchView: View {
             }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
-                    Button {
-                        Analytics.track("category_opened", ["category": item.rawValue])
-                        openedCategory = item
-                    } label: {
+                    Button { openedCategory = item } label: {
                         CategoryCover(category: item)
                     }
                     .buttonStyle(PressableButtonStyle())
@@ -462,10 +455,7 @@ struct SearchView: View {
                     .cardStyle(radius: PilotRadius.small)
             }
             if let lowest = lowestOffer, let price = lowest.displayPrice {
-                Button {
-                        Analytics.track("offer_opened", ["store": lowest.retailer.rawValue, "lowest": true])
-                        selectedOffer = lowest
-                    } label: {
+                Button { selectedOffer = lowest } label: {
                     LowestPriceCard(offer: lowest, price: price, saving: potentialSaving)
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -483,10 +473,7 @@ struct SearchView: View {
                     }
                     LazyVStack(spacing: PilotSpacing.small + 2) {
                         ForEach(Array(orderedOffers.enumerated()), id: \.element.id) { index, offer in
-                            Button {
-                                Analytics.track("offer_opened", ["store": offer.retailer.rawValue, "lowest": false])
-                                selectedOffer = offer
-                            } label: {
+                            Button { selectedOffer = offer } label: {
                                 OfferRow(offer: offer, isLowest: offer.id == lowestOffer?.id, difference: difference(for: offer))
                             }
                             .buttonStyle(PressableButtonStyle())
@@ -603,7 +590,6 @@ struct SearchView: View {
     }
 
     private func cancelSearch() {
-        Analytics.track("search_cancelled", ["category": category.rawValue, "checked": state.completed])
         searchTask?.cancel()
         if category != .all {
             openedCategory = category
@@ -614,7 +600,6 @@ struct SearchView: View {
 
     private func startSearch() {
         guard !term.isEmpty else { return }
-        Analytics.track("search", ["category": category.rawValue, "stores": stores.count])
         searchTask?.cancel()
         state.prepare(for: stores)
         screen = .results

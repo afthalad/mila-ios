@@ -12,8 +12,6 @@
 		17084E7E4B985E324D0330A8 /* GeneralSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F0E695DEEC0BB765ACA5498 /* GeneralSans-Bold.ttf */; };
 		19D930AB602B8CD4370DC1D6 /* Matching.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C18E0133BCA2A27BB7DB25 /* Matching.swift */; };
 		219B97BEEDFA97A603A0A6F2 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 9375987BACAB90952CE44EE5 /* SwiftSoup */; };
-		A1B2C3D40000000000000001 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D40000000000000002 /* PostHog */; };
-		A1B2C3D40000000000000003 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000004 /* Analytics.swift */; };
 		24FC40EFD15568C476501A6A /* ProductCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17EDBDF7B096181C6928D797 /* ProductCategory.swift */; };
 		2B3FD5BDA25EF18FC1396962 /* Kalam-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4959CA4558EC5A657BA8F3BE /* Kalam-Bold.ttf */; };
 		2D2B65232EF9AC2EB890711B /* MilaLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BFDB1F6ECDA3858A2E90F22 /* MilaLogo.swift */; };
@@ -70,7 +68,6 @@
 		52022A7F0F7D3AB8777CF6A0 /* BricolageGrotesque.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = BricolageGrotesque.ttf; sourceTree = "<group>"; };
 		57420DB79B8A56E8078B4FF8 /* ReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPrompt.swift; sourceTree = "<group>"; };
 		6E18304A0FC3A639DA9B4EE2 /* CategoryCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCover.swift; sourceTree = "<group>"; };
-		A1B2C3D40000000000000004 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		C0A7E61F2B3D4E5F60718294 /* CategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryView.swift; sourceTree = "<group>"; };
 		8911B73B481AB1F3B8A7FF14 /* GeneralSans-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeneralSans-Semibold.ttf"; sourceTree = "<group>"; };
 		8CCB3D49015BC3C3D8B418FE /* OFL-BricolageGrotesque.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-BricolageGrotesque.txt"; sourceTree = "<group>"; };
@@ -98,7 +95,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				219B97BEEDFA97A603A0A6F2 /* SwiftSoup in Frameworks */,
-				A1B2C3D40000000000000001 /* PostHog in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,7 +123,6 @@
 				C7D732324C8696CFF53ED14B /* App.swift */,
 				92AE8AC990A3523FD5718FEB /* AppLanguage.swift */,
 				BCF092234B747BC427EF42F3 /* Assets.xcassets */,
-				A1B2C3D40000000000000004 /* Analytics.swift */,
 				6E18304A0FC3A639DA9B4EE2 /* CategoryCover.swift */,
 				C0A7E61F2B3D4E5F60718294 /* CategoryView.swift */,
 				4A3F7D9E30CEF7233367618C /* DeveloperView.swift */,
@@ -193,7 +188,6 @@
 			name = PricePilot;
 			packageProductDependencies = (
 				9375987BACAB90952CE44EE5 /* SwiftSoup */,
-				A1B2C3D40000000000000002 /* PostHog */,
 			);
 			productName = PricePilot;
 			productReference = FD26F51E5E0DD39636DCBED5 /* PricePilot.app */;
@@ -221,7 +215,6 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				C1A3934B26D40AECA5D45153 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
-				A1B2C3D40000000000000005 /* XCRemoteSwiftPackageReference "posthog-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 756B9BE669410D4F7B7594F4 /* Products */;
@@ -261,7 +254,6 @@
 			files = (
 				94D524152531EE9BFE62C164 /* App.swift in Sources */,
 				0723A6965A435F3C808448AC /* AppLanguage.swift in Sources */,
-				A1B2C3D40000000000000003 /* Analytics.swift in Sources */,
 				D5503FE210EAAF282C9AF88C /* CategoryCover.swift in Sources */,
 				C0A7E61F2B3D4E5F60718293 /* CategoryView.swift in Sources */,
 				079FD445F05A732FD249048F /* DeveloperView.swift in Sources */,
@@ -373,8 +365,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.1;
-				POSTHOG_API_KEY = phc_pFYbkpfrCryGZbeSUQ6ucCS2j6yaSLA2tgoPC83BGHjf;
-				POSTHOG_HOST = "https://eu.i.posthog.com";
 				PRODUCT_BUNDLE_IDENTIFIER = com.adacreations.milaapp;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -460,8 +450,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.1;
-				POSTHOG_API_KEY = phc_pFYbkpfrCryGZbeSUQ6ucCS2j6yaSLA2tgoPC83BGHjf;
-				POSTHOG_HOST = "https://eu.i.posthog.com";
 				PRODUCT_BUNDLE_IDENTIFIER = com.adacreations.milaapp;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -505,14 +493,6 @@
 				minimumVersion = 2.7.0;
 			};
 		};
-		A1B2C3D40000000000000005 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -520,11 +500,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C1A3934B26D40AECA5D45153 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
 			productName = SwiftSoup;
-		};
-		A1B2C3D40000000000000002 /* PostHog */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D40000000000000005 /* XCRemoteSwiftPackageReference "posthog-ios" */;
-			productName = PostHog;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
