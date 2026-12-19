@@ -212,6 +212,60 @@ lib/
 
 Keep every store request going through the one client, so headers, timeouts and error handling live in a single place.
 
+## 12. Analytics — PostHog
+
+The iOS app on this branch sends events to PostHog. Mirror the same event names in Flutter so one dashboard covers both apps.
+
+No database and no accounts: the SDK makes an anonymous id per install. Person profiles are turned off, so every event is anonymous, which is also the cheaper rate past the free 1M events a month.
+
+**Setup**
+
+```dart
+await Posthog().setup(PostHogConfig(apiKey)
+  ..host = 'https://eu.i.posthog.com'
+  ..personProfiles = PostHogPersonProfiles.never);
+```
+
+Read the key from `--dart-define=POSTHOG_API_KEY=...`, never hard-coded. If the key is missing, skip setup and let the app run without analytics — that is what the iOS side does, so debug builds stay out of the data.
+
+On iOS the same two values come from the `PostHogApiKey` and `PostHogHost` keys in `Info.plist`, which read the `POSTHOG_API_KEY` and `POSTHOG_HOST` build settings.
+
+**Events**
+
+| Event | Properties | Fired when |
+|---|---|---|
+| `search` | `category`, `stores` | a search starts, from anywhere |
+| `search_finished` | `category`, `offers` | the last store answers |
+| `search_cancelled` | `category`, `checked` | the user backs out mid-search |
+| `category_opened` | `category` | a category cover is tapped on home |
+| `popular_product_tapped` | `category`, `product` | a row on the category page is tapped |
+| `category_search_typed` | `category` | a term is typed on the category page |
+| `offer_opened` | `store`, `lowest` | an offer sheet is opened |
+| `whats_new_finished` | — | the popup is completed with *Got it* |
+
+`category` is the enum name, `stores` the number queried. Never send the raw search term — `product` is only sent for the fixed popular-product list, which contains no user input.
+
+**What the numbers answer**
+
+- Searches per day and per category: the `search` event count.
+- Whether the new flow is used: a funnel of `category_opened` → `popular_product_tapped` → `offer_opened`.
+- Whether the store filter helps: `stores` on `search` against time to `search_finished`.
+- Dead categories: ones that never appear in `category_opened`.
+
+**Feedback**
+
+Surveys are turned on in the SDK config, so feedback needs no form and no backend. The about sheet has a **Feedback** button next to LinkedIn and Email: it closes the sheet and captures `feedback_requested`. In PostHog, build a survey with that event as its trigger and it appears over the home screen.
+
+| Event | Fired when |
+|---|---|
+| `feedback_requested` | the Feedback button in the about sheet is tapped |
+
+The same button belongs in the Flutter app, with `surveys` enabled in its config.
+
+A public board with voting is not part of PostHog; use Featurebase or Canny if you want users to upvote each other's requests.
+
+Declare analytics in the App Store privacy answers either way.
+
 ## 11. Checks before calling it done
 
 - A search from the home field still hits all stores; a search from a category page hits only that category's list, and the progress count matches.
@@ -219,3 +273,4 @@ Keep every store request going through the one client, so headers, timeouts and 
 - Pets, Baby and Tools show photos, not icons; every other cover still matches its label.
 - The popup appears once on a fresh install, all three slides swipe, and it stays away after *Got it* and a restart.
 - All new strings render in Sinhala and Tamil.
+- Events reach PostHog from a build with a key, and the app runs normally with no key set.
