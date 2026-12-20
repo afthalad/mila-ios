@@ -27,6 +27,7 @@ struct SearchView: View {
     @State private var showingTip = false
     @State private var wait = SearchWait.short
     @State private var reviewRated = false
+    @State private var showingFooter = true
     @GestureState private var sheetDrag: CGFloat = 0
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.english.rawValue
     @FocusState private var searchFocused: Bool
@@ -172,9 +173,14 @@ struct SearchView: View {
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !searchFocused {
+                if showingFooter && !searchFocused {
                     savingsFooter.transition(.move(edge: .bottom).combined(with: .opacity))
                 }
+            }
+            .smoothAnimation(value: showingFooter)
+            .task {
+                try? await Task.sleep(for: .seconds(3))
+                showingFooter = false
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
