@@ -273,6 +273,38 @@
         }
       }
     },
+    "Expand categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\u0d9a\u0dcf\u0dab\u0dca\u0da9 \u0dc0\u0dd2\u0dc4\u0dd2\u0daf\u0db1\u0dca\u0db1"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\u0bb5\u0b95\u0bc8\u0b95\u0bb3\u0bc8 \u0bb5\u0bbf\u0bb0\u0bbf\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1"
+          }
+        }
+      }
+    },
+    "Collapse categories" : {
+      "localizations" : {
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\u0d9a\u0dcf\u0dab\u0dca\u0da9 \u0dc4\u0d9a\u0dd4\u0dc5\u0db1\u0dca\u0db1"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\u0bb5\u0b95\u0bc8\u0b95\u0bb3\u0bc8\u0b9a\u0bcd \u0b9a\u0bc1\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1"
+          }
+        }
+      }
+    },
     "Feedback" : {
       "localizations" : {
         "si" : {
@@ -1563,22 +1595,6 @@
         }
       }
     },
-    "See all" : {
-      "localizations" : {
-        "si" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "සියල්ල"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "அனைத்தும்"
-          }
-        }
-      }
-    },
     "See price at store" : {
       "localizations" : {
         "si" : {
@@ -1624,54 +1640,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "காலணி"
-          }
-        }
-      }
-    },
-    "Show all categories" : {
-      "localizations" : {
-        "si" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "සියලු ප්‍රවර්ග පෙන්වන්න"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "அனைத்து வகைகளையும் காட்டு"
-          }
-        }
-      }
-    },
-    "Show fewer categories" : {
-      "localizations" : {
-        "si" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "අඩු ප්‍රවර්ග පෙන්වන්න"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "குறைவான வகைகளைக் காட்டு"
-          }
-        }
-      }
-    },
-    "Show less" : {
-      "localizations" : {
-        "si" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "අඩුවෙන්"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "குறைவாக"
           }
         }
       }
