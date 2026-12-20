@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DeveloperView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
     private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0" }
@@ -94,24 +95,45 @@ struct DeveloperView: View {
                           fill: PilotColor.lime, iconColor: PilotColor.ink) {
                 Image(systemName: "envelope.fill").font(.system(size: 20, weight: .semibold))
             }
+            feedbackButton
         }
+    }
+
+    private var feedbackButton: some View {
+        Button {
+            Analytics.track("feedback_requested")
+            openURL(Self.feedbackURL)
+        } label: {
+            contactLabel(label: "Feedback", fill: PilotColor.sunny, iconColor: PilotColor.ink) {
+                Image(systemName: "bubble.left.and.text.bubble.right.fill").font(.system(size: 18, weight: .semibold))
+            }
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityLabel(Text("Feedback"))
     }
 
     private func contactButton<Icon: View>(label: LocalizedStringKey, url: URL, fill: Color, iconColor: Color,
                                            @ViewBuilder icon: () -> Icon) -> some View {
         Link(destination: url) {
-            VStack(spacing: PilotSpacing.small) {
-                icon()
-                    .foregroundStyle(iconColor)
-                    .frame(width: 60, height: 60)
-                    .background(fill, in: Circle())
-                    .overlay(Circle().strokeBorder(PilotColor.ink, lineWidth: 1))
-                Text(label).font(PilotFont.caption).foregroundStyle(PilotColor.muted)
-            }
+            contactLabel(label: label, fill: fill, iconColor: iconColor, icon: icon)
         }
         .buttonStyle(PressableButtonStyle())
         .accessibilityLabel(Text(label))
     }
+
+    private func contactLabel<Icon: View>(label: LocalizedStringKey, fill: Color, iconColor: Color,
+                                          @ViewBuilder icon: () -> Icon) -> some View {
+        VStack(spacing: PilotSpacing.small) {
+            icon()
+                .foregroundStyle(iconColor)
+                .frame(width: 60, height: 60)
+                .background(fill, in: Circle())
+                .overlay(Circle().strokeBorder(PilotColor.ink, lineWidth: 1))
+            Text(label).font(PilotFont.caption).foregroundStyle(PilotColor.muted)
+        }
+    }
+
+    private static let feedbackURL = URL(string: "mailto:ahmatafthal@gmail.com?subject=Mila%20feedback")!
 }
 
 private struct PaperShape: Shape {

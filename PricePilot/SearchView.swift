@@ -27,11 +27,12 @@ struct SearchView: View {
     @State private var showingTip = false
     @State private var wait = SearchWait.short
     @State private var reviewRated = false
+    @State private var showingFooter = true
     @GestureState private var sheetDrag: CGFloat = 0
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.english.rawValue
     @FocusState private var searchFocused: Bool
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: PilotSpacing.medium), count: 3)
+    private let columns = [GridItem(.adaptive(minimum: 74), spacing: PilotSpacing.medium)]
     private var stores: [Retailer] { category.stores }
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var recentQueries: [String] {
@@ -154,7 +155,7 @@ struct SearchView: View {
                 .gesture(sheetGesture)
                 .onTapGesture { expanded.toggle() }
                 .accessibilityElement()
-                .accessibilityLabel(expanded ? "Show fewer categories" : "Show all categories")
+                .accessibilityLabel(expanded ? "Collapse categories" : "Expand categories")
                 .accessibilityAddTraits(.isButton)
             ScrollView {
                 VStack(alignment: .leading, spacing: PilotSpacing.extraLarge) {
@@ -172,9 +173,14 @@ struct SearchView: View {
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !searchFocused {
+                if showingFooter && !searchFocused {
                     savingsFooter.transition(.move(edge: .bottom).combined(with: .opacity))
                 }
+            }
+            .smoothAnimation(value: showingFooter)
+            .task {
+                try? await Task.sleep(for: .seconds(3))
+                showingFooter = false
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -322,10 +328,6 @@ struct SearchView: View {
         startSearch()
     }
 
-    private var visibleCategories: [ProductCategory] {
-        expanded ? ProductCategory.browsable : Array(ProductCategory.browsable.prefix(6))
-    }
-
     private var categories: some View {
         VStack(alignment: .leading, spacing: PilotSpacing.large) {
             HStack(alignment: .firstTextBaseline) {
@@ -337,13 +339,13 @@ struct SearchView: View {
                         .lineLimit(1)
                 }
                 Spacer()
-                Button(expanded ? LocalizedStringKey("Show less") : LocalizedStringKey("See all")) { expanded.toggle() }
-                    .font(PilotFont.callout).foregroundStyle(PilotColor.ink)
-                    .contentTransition(.opacity)
             }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
-                ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
-                    Button { openedCategory = item } label: {
+                ForEach(Array(ProductCategory.browsable.enumerated()), id: \.element) { index, item in
+                    Button {
+                        Analytics.track("category_opened", ["category": item.rawValue])
+                        openedCategory = item
+                    } label: {
                         CategoryCover(category: item)
                     }
                     .buttonStyle(PressableButtonStyle())
@@ -604,6 +606,11 @@ struct SearchView: View {
         state.prepare(for: stores)
         screen = .results
         let term = self.term, selectedCategory = category, retailers = stores
+        Analytics.track("search", [
+            "category": selectedCategory.rawValue,
+            "store_count": retailers.count,
+            "query_length": term.count
+        ])
         searchTask = Task {
             await state.search(term, category: selectedCategory, retailers: retailers, context: context)
         }

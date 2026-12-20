@@ -1,0 +1,4 @@
+POSTHOG_HOST = us.i.posthog.com
+POSTHOG_API_KEY =
+
+#include? "Secrets.xcconfig"
