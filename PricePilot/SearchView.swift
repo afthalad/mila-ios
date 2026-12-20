@@ -343,7 +343,10 @@ struct SearchView: View {
             }
             LazyVGrid(columns: columns, spacing: PilotSpacing.large) {
                 ForEach(Array(visibleCategories.enumerated()), id: \.element) { index, item in
-                    Button { openedCategory = item } label: {
+                    Button {
+                        Analytics.track("category_opened", ["category": item.rawValue])
+                        openedCategory = item
+                    } label: {
                         CategoryCover(category: item)
                     }
                     .buttonStyle(PressableButtonStyle())
@@ -604,6 +607,11 @@ struct SearchView: View {
         state.prepare(for: stores)
         screen = .results
         let term = self.term, selectedCategory = category, retailers = stores
+        Analytics.track("search", [
+            "category": selectedCategory.rawValue,
+            "store_count": retailers.count,
+            "query_length": term.count
+        ])
         searchTask = Task {
             await state.search(term, category: selectedCategory, retailers: retailers, context: context)
         }
